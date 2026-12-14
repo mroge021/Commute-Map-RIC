@@ -96,6 +96,40 @@
     cursor: pointer; padding: 2px 5px; border-radius: 5px; line-height: 1; flex-shrink: 0;
   }
   .pin-remove:hover { color: #dc2626; background: #fee2e2; }
+  .view-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 9px; }
+  .view-tabs .pill-btn { font-size: 11.5px; padding: 6px 6px; }
+  .compare-add-row { display: flex; gap: 6px; }
+  .compare-add-row .poi-select { flex: 1; min-width: 0; font-size: 12px; padding: 7px 8px; }
+  .btn-add {
+    border: none; background: #0f172a; color: #fff; font-size: 12px; font-weight: 600;
+    padding: 0 11px; border-radius: 9px; cursor: pointer; white-space: nowrap;
+  }
+  .btn-add:disabled { background: #94a3b8; cursor: not-allowed; }
+  .compare-chips { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+  .compare-chip {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding: 5px 8px; border-radius: 7px; background: #f8fafc; border: 1px solid #e2e8f0; font-size: 12px;
+  }
+  .compare-chip-left { display: flex; align-items: center; gap: 7px; min-width: 0; flex: 1; font-weight: 600; color: #0f172a; }
+  .compare-chip-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .compare-chip-dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
+  .compare-chip-remove {
+    border: none; background: none; color: #94a3b8; font-size: 15px; font-weight: 700;
+    cursor: pointer; padding: 0 4px; line-height: 1;
+  }
+  .compare-chip-remove:hover { color: #dc2626; }
+  .compare-controls-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+  .compare-controls-grid .toggle-row { grid-template-columns: 1fr 1fr; gap: 4px; }
+  .compare-controls-grid .pill-btn { font-size: 11px; padding: 6px 4px; }
+  .compare-select-sm {
+    width: 100%; padding: 6px 8px; border: 1.5px solid #cbd5e1; border-radius: 8px;
+    font-size: 11.5px; font-weight: 600; color: #0f172a; background: #fff; outline: none; cursor: pointer;
+  }
+  .pin-scorecard { margin-top: 4px; display: flex; flex-direction: column; gap: 2px; }
+  .pin-score-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 10.5px; color: #334155; }
+  .pin-score-poi { display: flex; align-items: center; gap: 4px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pin-score-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+  .pin-score-vals { font-weight: 600; white-space: nowrap; color: #0f172a; }
   .slider { width: 100%; accent-color: #0f172a; cursor: pointer; }
   #floating-controls {
     position: fixed; top: 12px; left: 12px; z-index: 999; display: none; gap: 8px; flex-wrap: wrap;
@@ -157,10 +191,46 @@
   </div>
 
   <div>
-    <div class="label"><span>Destination (POI)</span></div>
-    <select id="poi-select" class="poi-select">
-      <option value="ric">Loading destinations...</option>
-    </select>
+    <div class="label"><span>Destinations</span></div>
+    <div class="view-tabs" id="view-tabs">
+      <button class="pill-btn active" data-view="single">Single POI</button>
+      <button class="pill-btn" data-view="compare">Compare (2–5)</button>
+    </div>
+
+    <div id="single-poi-controls">
+      <select id="poi-select" class="poi-select">
+        <option value="ric">Loading destinations...</option>
+      </select>
+    </div>
+
+    <div id="compare-poi-controls" style="display:none;">
+      <div class="compare-add-row">
+        <select id="compare-add-select" class="poi-select"></select>
+        <button id="btn-compare-add" class="btn-add">+ Add</button>
+      </div>
+      <div id="compare-chips" class="compare-chips"></div>
+      <div class="compare-controls-grid">
+        <div class="toggle-row" id="compare-traffic-row">
+          <button class="pill-btn active" data-ctraffic="typical">Typical</button>
+          <button class="pill-btn" data-ctraffic="rush">Rush</button>
+        </div>
+        <select id="compare-threshold-select" class="compare-select-sm" title="Sweet-spot zone overlay">
+          <option value="5">Overlay: 5 min</option>
+          <option value="10">Overlay: 10 min</option>
+          <option value="15">Overlay: 15 min</option>
+          <option value="20">Overlay: 20 min</option>
+          <option value="25" selected>Overlay: 25 min</option>
+          <option value="30">Overlay: 30 min</option>
+          <option value="35">Overlay: 35 min</option>
+          <option value="40">Overlay: 40 min</option>
+          <option value="45">Overlay: 45 min</option>
+          <option value="50">Overlay: 50 min</option>
+          <option value="55">Overlay: 55 min</option>
+          <option value="60">Overlay: 60 min</option>
+        </select>
+      </div>
+    </div>
+
     <div id="poi-status" class="poi-status">Loading destination data...</div>
     <div id="poi-error" class="poi-error"></div>
   </div>
@@ -182,7 +252,7 @@
     <div class="pin-list" id="pin-list-container"></div>
   </div>
 
-  <div class="section">
+  <div class="section" id="single-mode-section">
     <div class="label"><span>Map Mode</span></div>
     <div class="toggle-row">
       <button class="pill-btn active" data-mode="typical">Typical</button>
@@ -191,7 +261,7 @@
     </div>
   </div>
 
-  <div class="section">
+  <div class="section" id="single-bands-section">
     <div class="label">
       <span id="bands-heading">Drive-Time Zones</span>
       <span id="toggle-all" style="color:#2563eb;cursor:pointer;text-transform:none;">Toggle All</span>
@@ -284,12 +354,21 @@ const tiles = {
 };
 tiles.light.addTo(map);
 
-// Multi-POI State
+// Multi-POI & Compare State
+let viewMode = 'single'; // 'single' | 'compare'
 let poiManifest = [];
 let currentPoi = { id: 'ric', name: 'Richmond International Airport (RIC)', icon: '✈', lat: 37.5052, lon: -77.3197 };
 let poiMarker = null;
 const poiCache = {};
 let zoneData = null;
+
+const COMPARE_STORAGE_KEY = 'richmond_compare_pois_v1';
+const compareColors = ['#2563eb', '#16a34a', '#d97706', '#9333ea', '#e11d48'];
+let comparePoiIds = [];
+let compareTraffic = 'typical';
+let compareThreshold = 25;
+let compareLayerGroup = L.layerGroup();
+let comparePoiMarkers = L.layerGroup();
 
 // Layer State
 let currentMode = 'typical';
@@ -497,9 +576,9 @@ function pointInGeoJSONGeometry(pt, geom) {
   return false;
 }
 
-function evaluateLocalTravelTime(lat, lon, mode = currentMode) {
-  if (!zoneData || !zoneData[mode]) return null;
-  const sortedBands = [...zoneData[mode]].sort((a, b) => a.minutes - b.minutes);
+function evaluateTravelTimeInData(dataObj, lat, lon, mode) {
+  if (!dataObj || !dataObj[mode]) return null;
+  const sortedBands = [...dataObj[mode]].sort((a, b) => a.minutes - b.minutes);
   for (let feat of sortedBands) {
     if (pointInGeoJSONGeometry([lon, lat], feat.geometry)) {
       return feat.minutes;
@@ -508,9 +587,9 @@ function evaluateLocalTravelTime(lat, lon, mode = currentMode) {
   return null;
 }
 
-function evaluateDeltaBucket(lat, lon) {
-  if (!zoneData || !zoneData.delta) return null;
-  for (let feat of zoneData.delta) {
+function evaluateDeltaBucketInData(dataObj, lat, lon) {
+  if (!dataObj || !dataObj.delta) return null;
+  for (let feat of dataObj.delta) {
     if (pointInGeoJSONGeometry([lon, lat], feat.geometry)) {
       return feat.delta;
     }
@@ -518,13 +597,9 @@ function evaluateDeltaBucket(lat, lon) {
   return null;
 }
 
-function formatTimeLabel(mins) {
-  return mins ? `~${mins} mins or less` : '&gt; 60 mins';
-}
-
-function getDeltaBucketForPoint(lat, lon, typicalT, rushT) {
+function getDeltaBucketInData(dataObj, lat, lon, typicalT, rushT) {
   if (!typicalT) return null;
-  const polyBucket = evaluateDeltaBucket(lat, lon);
+  const polyBucket = evaluateDeltaBucketInData(dataObj, lat, lon);
   if (polyBucket !== null) return polyBucket;
   if (rushT) {
     const d = Math.max(0, rushT - typicalT);
@@ -535,19 +610,53 @@ function getDeltaBucketForPoint(lat, lon, typicalT, rushT) {
   return minD >= 25 ? 25 : minD;
 }
 
-function formatDeltaLabel(lat, lon, typicalT, rushT) {
-  const bucket = getDeltaBucketForPoint(lat, lon, typicalT, rushT);
+function evaluateLocalTravelTime(lat, lon, mode = currentMode) {
+  return evaluateTravelTimeInData(zoneData, lat, lon, mode);
+}
+
+function evaluateDeltaBucket(lat, lon) {
+  return evaluateDeltaBucketInData(zoneData, lat, lon);
+}
+
+function formatTimeLabel(mins) {
+  return mins ? `~${mins} mins or less` : '&gt; 60 mins';
+}
+
+function getDeltaBucketForPoint(lat, lon, typicalT, rushT) {
+  return getDeltaBucketInData(zoneData, lat, lon, typicalT, rushT);
+}
+
+function formatDeltaLabel(lat, lon, typicalT, rushT, dataObj = zoneData) {
+  const bucket = getDeltaBucketInData(dataObj, lat, lon, typicalT, rushT);
   if (bucket === null) return 'Outside 60-min typical range';
   return deltaLabels[bucket];
 }
 
-function formatDeltaShort(lat, lon, typicalT, rushT) {
-  const bucket = getDeltaBucketForPoint(lat, lon, typicalT, rushT);
+function formatDeltaShort(lat, lon, typicalT, rushT, dataObj = zoneData) {
+  const bucket = getDeltaBucketInData(dataObj, lat, lon, typicalT, rushT);
   if (bucket === null) return '>60m typ';
   return bucket >= 25 ? '+25+m' : `+${bucket}m`;
 }
 
 function buildMarkerPopup(title, lat, lon, dist) {
+  if (viewMode === 'compare') {
+    if (comparePoiIds.length === 0) {
+      return `<b>${escapeHtml(title)}</b><br>Add 2–5 destinations in the sidebar to compare commutes.`;
+    }
+    const rows = comparePoiIds.map((id, idx) => {
+      const meta = poiManifest.find(p => p.id === id) || { name: id, icon: '📍' };
+      const dataObj = poiCache[id];
+      const typT = evaluateTravelTimeInData(dataObj, lat, lon, 'typical');
+      const rushT = evaluateTravelTimeInData(dataObj, lat, lon, 'rush');
+      const typStr = typT ? `~${typT}m` : '&gt;60m';
+      const rushStr = rushT ? `~${rushT}m` : '&gt;60m';
+      const dStr = formatDeltaShort(lat, lon, typT, rushT, dataObj);
+      const color = compareColors[idx % compareColors.length];
+      return `<div style="margin-top:3px;"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${color};margin-right:4px;"></span><b>${escapeHtml(meta.name)}:</b> ${typStr} typ / ${rushStr} rush (${escapeHtml(dStr)})</div>`;
+    }).join('');
+    return `<b>${escapeHtml(title)}</b><div style="font-size:11.5px;margin-top:3px;">${rows}</div>`;
+  }
+
   const typicalT = evaluateLocalTravelTime(lat, lon, 'typical');
   const rushT = evaluateLocalTravelTime(lat, lon, 'rush');
   const deltaText = formatDeltaLabel(lat, lon, typicalT, rushT);
@@ -596,9 +705,36 @@ function renderSavedPins() {
   savedPins.forEach((pin, idx) => {
     const num = idx + 1;
     const color = pinColors[idx % pinColors.length];
-    const typStr = pin.typicalT ? `~${pin.typicalT}m` : '>60m';
-    const rushStr = pin.rushT ? `~${pin.rushT}m` : '>60m';
-    const deltaStr = formatDeltaShort(pin.lat, pin.lon, pin.typicalT, pin.rushT);
+
+    let metaHtml = '';
+    if (viewMode === 'compare') {
+      if (comparePoiIds.length === 0) {
+        metaHtml = '<div class="pin-meta">Select 2–5 POIs to compare</div>';
+      } else {
+        const scoreRows = comparePoiIds.map((id, cIdx) => {
+          const meta = poiManifest.find(p => p.id === id) || { name: id, icon: '📍' };
+          const dataObj = poiCache[id];
+          const typT = evaluateTravelTimeInData(dataObj, pin.lat, pin.lon, 'typical');
+          const rushT = evaluateTravelTimeInData(dataObj, pin.lat, pin.lon, 'rush');
+          const typStr = typT ? `${typT}m` : '>60m';
+          const rushStr = rushT ? `${rushT}m` : '>60m';
+          const dStr = formatDeltaShort(pin.lat, pin.lon, typT, rushT, dataObj);
+          const cColor = compareColors[cIdx % compareColors.length];
+          return `
+            <div class="pin-score-row">
+              <span class="pin-score-poi"><span class="pin-score-dot" style="background:${cColor}"></span>${escapeHtml(meta.name)}</span>
+              <span class="pin-score-vals">${typStr} / ${rushStr} (${escapeHtml(dStr)})</span>
+            </div>
+          `;
+        }).join('');
+        metaHtml = `<div class="pin-scorecard">${scoreRows}</div>`;
+      }
+    } else {
+      const typStr = pin.typicalT ? `~${pin.typicalT}m` : '>60m';
+      const rushStr = pin.rushT ? `~${pin.rushT}m` : '>60m';
+      const deltaStr = formatDeltaShort(pin.lat, pin.lon, pin.typicalT, pin.rushT);
+      metaHtml = `<div class="pin-meta">Typ: ${typStr} &middot; Rush: ${rushStr} &middot; ΔT: ${deltaStr}</div>`;
+    }
 
     const item = document.createElement('div');
     item.className = 'pin-item';
@@ -607,7 +743,7 @@ function renderSavedPins() {
         <div class="pin-badge" style="background:${color}">${num}</div>
         <div class="pin-info">
           <div class="pin-title">${escapeHtml(pin.title)}</div>
-          <div class="pin-meta">Typ: ${typStr} &middot; Rush: ${rushStr} &middot; ΔT: ${deltaStr}</div>
+          ${metaHtml}
         </div>
       </div>
       <button class="pin-remove" title="Remove location">&times;</button>
@@ -639,6 +775,17 @@ function addPin(title, lat, lon, openPopup = true, save = true) {
 
   savedPins.push({ id: nextPinId++, title, lat, lon, dist, typicalT, rushT, marker });
   if (save) savePinsToStorage();
+
+  // Additive auto-layer: automatically turn on the smallest band containing the newly pinned address
+  if (openPopup && viewMode === 'single' && (currentMode === 'typical' || currentMode === 'rush')) {
+    const matched = currentMode === 'typical' ? typicalT : rushT;
+    if (matched && !activeTimeBands[matched]) {
+      activeTimeBands[matched] = true;
+      updateLayers();
+      renderUI();
+    }
+  }
+
   renderSavedPins();
 }
 
@@ -682,12 +829,15 @@ function loadSavedPins() {
   } catch (e) {}
 }
 
-// Address Search via ArcGIS World Geocoding Service scoped to ~75 miles around active POI
+// Address Search via ArcGIS World Geocoding Service scoped to ~75 miles around active POI (or Richmond center in Compare mode)
 async function geocodeAddress(query) {
   const q = query.trim();
   if (q.length < 3) return [];
+  const refLat = viewMode === 'compare' ? defaultCenter[0] : currentPoi.lat;
+  const refLon = viewMode === 'compare' ? defaultCenter[1] : currentPoi.lon;
+  const maxDist = viewMode === 'compare' ? 85.0 : 75.0;
   try {
-    const url = `https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?f=json&singleLine=${encodeURIComponent(q)}&location=${currentPoi.lon},${currentPoi.lat}&searchExtent=-78.90,36.20,-75.95,38.80&countryCode=USA&outFields=StAddr,City,RegionAbbr,Postal&maxLocations=10`;
+    const url = `https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?f=json&singleLine=${encodeURIComponent(q)}&location=${refLon},${refLat}&searchExtent=-78.90,36.20,-75.95,38.80&countryCode=USA&outFields=StAddr,City,RegionAbbr,Postal&maxLocations=10`;
     const res = await fetch(url);
     if (!res.ok) return [];
     const data = await res.json();
@@ -697,8 +847,8 @@ async function geocodeAddress(query) {
       if (!c.location || c.score < 70) continue;
       const lat = c.location.y;
       const lon = c.location.x;
-      const dist = clientHaversine(lat, lon, currentPoi.lat, currentPoi.lon);
-      if (dist > 75.0) continue;
+      const dist = clientHaversine(lat, lon, refLat, refLon);
+      if (dist > maxDist) continue;
       const attrs = c.attributes || {};
       let label = c.address || '';
       if (attrs.StAddr && attrs.City) {
@@ -719,7 +869,16 @@ async function geocodeAddress(query) {
   }
 }
 
-// Load Manifest & Switch POI
+// Load Manifest, Cache & Switch POI / Compare Mode
+async function ensurePoiLoaded(poiId) {
+  if (poiCache[poiId]) return poiCache[poiId];
+  const res = await fetch(`data/${encodeURIComponent(poiId)}.json`);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const data = await res.json();
+  poiCache[poiId] = data;
+  return data;
+}
+
 async function loadPoiData(poiId, panToPoi = true) {
   const statusEl = document.getElementById('poi-status');
   const errEl = document.getElementById('poi-error');
@@ -727,29 +886,30 @@ async function loadPoiData(poiId, panToPoi = true) {
 
   const meta = poiManifest.find(p => p.id === poiId) || currentPoi;
   currentPoi = meta;
-  updatePoiMarker(currentPoi);
+  if (viewMode === 'single') updatePoiMarker(currentPoi);
 
   if (poiCache[poiId]) {
     zoneData = poiCache[poiId];
-    rebuildLayerGroups();
-    renderUI();
-    recalculateAllPins();
-    if (panToPoi) map.setView([currentPoi.lat, currentPoi.lon], DEFAULT_ZOOM);
+    if (viewMode === 'single') {
+      rebuildLayerGroups();
+      renderUI();
+      recalculateAllPins();
+      if (panToPoi) map.setView([currentPoi.lat, currentPoi.lon], DEFAULT_ZOOM);
+    }
     return;
   }
 
   statusEl.style.display = 'block';
   statusEl.textContent = `Loading ${meta.name}...`;
   try {
-    const res = await fetch(`data/${encodeURIComponent(poiId)}.json`);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    poiCache[poiId] = data;
+    const data = await ensurePoiLoaded(poiId);
     zoneData = data;
-    rebuildLayerGroups();
-    renderUI();
-    recalculateAllPins();
-    if (panToPoi) map.setView([currentPoi.lat, currentPoi.lon], DEFAULT_ZOOM);
+    if (viewMode === 'single') {
+      rebuildLayerGroups();
+      renderUI();
+      recalculateAllPins();
+      if (panToPoi) map.setView([currentPoi.lat, currentPoi.lon], DEFAULT_ZOOM);
+    }
   } catch (err) {
     const fileTip = window.location.protocol === 'file:'
       ? ' Browsers block local <code>fetch()</code> over <code>file://</code> — upload this folder to GitHub Pages or open via a local web server.'
@@ -761,26 +921,197 @@ async function loadPoiData(poiId, panToPoi = true) {
   }
 }
 
+function saveComparePois() {
+  try {
+    localStorage.setItem(COMPARE_STORAGE_KEY, JSON.stringify(comparePoiIds));
+  } catch (e) {}
+}
+
+function loadComparePois() {
+  try {
+    const raw = localStorage.getItem(COMPARE_STORAGE_KEY);
+    if (raw) {
+      const arr = JSON.parse(raw);
+      if (Array.isArray(arr)) {
+        comparePoiIds = arr.filter(id => poiManifest.some(p => p.id === id)).slice(0, 5);
+      }
+    }
+  } catch (e) {}
+  if (comparePoiIds.length === 0 && poiManifest.length > 0) {
+    comparePoiIds = [currentPoi.id];
+    const second = poiManifest.find(p => p.id === 'state-capitol') || poiManifest.find(p => p.id !== currentPoi.id);
+    if (second) comparePoiIds.push(second.id);
+  }
+}
+
+function getCompareStyle(idx) {
+  const color = compareColors[idx % compareColors.length];
+  return {
+    color: color,
+    weight: 2.0,
+    opacity: currentOpacity === 0 ? 0 : Math.min(0.9, currentOpacity * 2.2),
+    fillColor: color,
+    fillOpacity: currentOpacity === 0 ? 0 : Math.min(0.65, currentOpacity * 1.1)
+  };
+}
+
+function renderCompareControls() {
+  const chipsEl = document.getElementById('compare-chips');
+  const addBtn = document.getElementById('btn-compare-add');
+  addBtn.disabled = comparePoiIds.length >= 5;
+  chipsEl.innerHTML = '';
+
+  comparePoiIds.forEach((id, idx) => {
+    const meta = poiManifest.find(p => p.id === id) || { name: id, icon: '📍' };
+    const color = compareColors[idx % compareColors.length];
+    const chip = document.createElement('div');
+    chip.className = 'compare-chip';
+    chip.innerHTML = `
+      <div class="compare-chip-left">
+        <span class="compare-chip-dot" style="background:${color}"></span>
+        <span class="compare-chip-name">${escapeHtml(meta.icon ? meta.icon + ' ' : '')}${escapeHtml(meta.name)}</span>
+      </div>
+      <button class="compare-chip-remove" title="Remove destination">&times;</button>
+    `;
+    chip.querySelector('.compare-chip-remove').addEventListener('click', () => {
+      comparePoiIds.splice(idx, 1);
+      saveComparePois();
+      renderCompareControls();
+      renderCompareMap();
+      recalculateAllPins();
+    });
+    chipsEl.appendChild(chip);
+  });
+}
+
+function renderCompareMap() {
+  compareLayerGroup.clearLayers();
+  comparePoiMarkers.clearLayers();
+  if (viewMode !== 'compare') return;
+
+  comparePoiIds.forEach((id, idx) => {
+    const meta = poiManifest.find(p => p.id === id);
+    const dataObj = poiCache[id];
+    const color = compareColors[idx % compareColors.length];
+    if (meta) {
+      const mIcon = L.divIcon({
+        html: `<div style="width:26px;height:26px;background:${color};border:2.5px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(0,0,0,0.35);color:#fff;font-size:13px;">${escapeHtml(meta.icon || '📍')}</div>`,
+        className: '', iconSize: [26, 26], iconAnchor: [13, 13]
+      });
+      const marker = L.marker([meta.lat, meta.lon], { icon: mIcon, zIndexOffset: 500 })
+        .bindPopup(`<b>${escapeHtml(meta.name)}</b><br>Comparison POI #${idx + 1}`);
+      comparePoiMarkers.addLayer(marker);
+    }
+    if (dataObj && dataObj[compareTraffic]) {
+      const feat = dataObj[compareTraffic].find(f => f.minutes === compareThreshold);
+      if (feat) {
+        const layer = L.geoJSON(feat.geometry, {
+          style: getCompareStyle(idx),
+          onEachFeature: (f, l) => {
+            l.bindPopup(`<b>${escapeHtml(meta ? meta.name : id)}</b><br>Within ${compareThreshold} mins (${compareTraffic === 'typical' ? 'Typical' : 'Rush Hour'})`);
+          }
+        });
+        layer.compareIdx = idx;
+        compareLayerGroup.addLayer(layer);
+      }
+    }
+  });
+
+  if (!map.hasLayer(compareLayerGroup)) compareLayerGroup.addTo(map);
+  if (!map.hasLayer(comparePoiMarkers)) comparePoiMarkers.addTo(map);
+}
+
+async function addComparePoi(poiId) {
+  if (!poiId || comparePoiIds.includes(poiId) || comparePoiIds.length >= 5) return;
+  const statusEl = document.getElementById('poi-status');
+  const errEl = document.getElementById('poi-error');
+  errEl.style.display = 'none';
+  const meta = poiManifest.find(p => p.id === poiId);
+  statusEl.style.display = 'block';
+  statusEl.textContent = `Loading ${meta ? meta.name : poiId}...`;
+  try {
+    await ensurePoiLoaded(poiId);
+    comparePoiIds.push(poiId);
+    saveComparePois();
+    renderCompareControls();
+    renderCompareMap();
+    recalculateAllPins();
+  } catch (err) {
+    errEl.innerHTML = `Could not load <code>data/${escapeHtml(poiId)}.json</code>.`;
+    errEl.style.display = 'block';
+  } finally {
+    statusEl.style.display = 'none';
+  }
+}
+
+async function setViewMode(newView) {
+  if (newView === viewMode) return;
+  viewMode = newView;
+  document.querySelectorAll('#view-tabs .pill-btn').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-view') === newView);
+  });
+
+  const isCompare = newView === 'compare';
+  document.getElementById('single-poi-controls').style.display = isCompare ? 'none' : 'block';
+  document.getElementById('compare-poi-controls').style.display = isCompare ? 'block' : 'none';
+  document.getElementById('single-mode-section').style.display = isCompare ? 'none' : 'block';
+  document.getElementById('single-bands-section').style.display = isCompare ? 'none' : 'block';
+
+  if (isCompare) {
+    ['typical', 'rush', 'delta'].forEach(m => {
+      layerGroups[m].eachLayer(l => { if (map.hasLayer(l)) map.removeLayer(l); });
+    });
+    if (poiMarker && map.hasLayer(poiMarker)) map.removeLayer(poiMarker);
+
+    if (comparePoiIds.length === 0) loadComparePois();
+    const statusEl = document.getElementById('poi-status');
+    statusEl.style.display = 'block';
+    statusEl.textContent = 'Loading comparison destinations...';
+    try {
+      await Promise.all(comparePoiIds.map(id => ensurePoiLoaded(id)));
+    } catch (e) {
+      document.getElementById('poi-error').innerHTML = 'Could not load one or more destination files.';
+      document.getElementById('poi-error').style.display = 'block';
+    } finally {
+      statusEl.style.display = 'none';
+    }
+    renderCompareControls();
+    renderCompareMap();
+    recalculateAllPins();
+  } else {
+    if (map.hasLayer(compareLayerGroup)) map.removeLayer(compareLayerGroup);
+    if (map.hasLayer(comparePoiMarkers)) map.removeLayer(comparePoiMarkers);
+    updatePoiMarker(currentPoi);
+    updateLayers();
+    renderUI();
+    recalculateAllPins();
+  }
+}
+
 function populatePoiDropdown() {
-  const select = document.getElementById('poi-select');
-  select.innerHTML = '';
+  const selects = [document.getElementById('poi-select'), document.getElementById('compare-add-select')];
   const groups = new Map();
   poiManifest.forEach(p => {
     if (!groups.has(p.group)) groups.set(p.group, []);
     groups.get(p.group).push(p);
   });
-  groups.forEach((items, groupName) => {
-    const og = document.createElement('optgroup');
-    og.label = groupName;
-    items.forEach(p => {
-      const opt = document.createElement('option');
-      opt.value = p.id;
-      opt.textContent = `${p.icon ? p.icon + ' ' : ''}${p.name}`;
-      og.appendChild(opt);
+  selects.forEach(select => {
+    select.innerHTML = '';
+    groups.forEach((items, groupName) => {
+      const og = document.createElement('optgroup');
+      og.label = groupName;
+      items.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p.id;
+        opt.textContent = `${p.icon ? p.icon + ' ' : ''}${p.name}`;
+        og.appendChild(opt);
+      });
+      select.appendChild(og);
     });
-    select.appendChild(og);
   });
-  select.value = currentPoi.id;
+  document.getElementById('poi-select').value = currentPoi.id;
+  const secondDefault = poiManifest.find(p => p.id === 'state-capitol') || poiManifest[1] || poiManifest[0];
+  if (secondDefault) document.getElementById('compare-add-select').value = secondDefault.id;
 }
 
 async function initApp() {
@@ -804,6 +1135,31 @@ async function initApp() {
   }
 }
 
+document.querySelectorAll('#view-tabs .pill-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    setViewMode(btn.getAttribute('data-view'));
+  });
+});
+
+document.getElementById('btn-compare-add').addEventListener('click', () => {
+  const id = document.getElementById('compare-add-select').value;
+  addComparePoi(id);
+});
+
+document.querySelectorAll('#compare-traffic-row .pill-btn').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    document.querySelectorAll('#compare-traffic-row .pill-btn').forEach(b => b.classList.remove('active'));
+    e.target.classList.add('active');
+    compareTraffic = e.target.getAttribute('data-ctraffic');
+    renderCompareMap();
+  });
+});
+
+document.getElementById('compare-threshold-select').addEventListener('change', (e) => {
+  compareThreshold = parseInt(e.target.value, 10);
+  renderCompareMap();
+});
+
 document.getElementById('poi-select').addEventListener('change', (e) => {
   loadPoiData(e.target.value, true);
 });
@@ -813,18 +1169,21 @@ document.getElementById('clear-pins').addEventListener('click', clearAllPins);
 map.on('click', function(e) {
   const lat = e.latlng.lat;
   const lon = e.latlng.lng;
-  const dist = clientHaversine(lat, lon, currentPoi.lat, currentPoi.lon);
-  if (dist > 75.0) {
-    alert(`Click location is outside the analyzed range (75 miles from ${currentPoi.name}).`);
+  const refLat = viewMode === 'compare' ? defaultCenter[0] : currentPoi.lat;
+  const refLon = viewMode === 'compare' ? defaultCenter[1] : currentPoi.lon;
+  const maxDist = viewMode === 'compare' ? 85.0 : 75.0;
+  const dist = clientHaversine(lat, lon, refLat, refLon);
+  if (dist > maxDist) {
+    alert(`Click location is outside the analyzed range (${maxDist} miles from ${viewMode === 'compare' ? 'Richmond center' : currentPoi.name}).`);
     return;
   }
   addPin(`Map Pin ${savedPins.length + 1}`, lat, lon, true, true);
 });
 
 // Handle Controls Toggles & Styling UI
-document.querySelectorAll('.toggle-row .pill-btn').forEach(btn => {
+document.querySelectorAll('#single-mode-section .toggle-row .pill-btn').forEach(btn => {
   btn.addEventListener('click', (e) => {
-    document.querySelectorAll('.toggle-row .pill-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('#single-mode-section .toggle-row .pill-btn').forEach(b => b.classList.remove('active'));
     e.target.classList.add('active');
     setMode(e.target.getAttribute('data-mode'));
   });
@@ -857,6 +1216,9 @@ function updateOpacity(val) {
     layerGroups[mode].eachLayer(layer => {
       layer.setStyle(getPolygonStyle(layer.bandKey, mode));
     });
+  });
+  compareLayerGroup.eachLayer(layer => {
+    layer.setStyle(getCompareStyle(layer.compareIdx));
   });
 }
 
@@ -891,7 +1253,7 @@ addrInput.addEventListener('input', () => {
       addrResults.innerHTML = matches.map(m => `
         <div class="search-item" data-lat="${m.lat}" data-lon="${m.lon}" data-name="${escapeHtml(m.name)}">
           <div>${escapeHtml(m.name)}</div>
-          <div class="dist">${m.dist.toFixed(1)} miles from ${escapeHtml(currentPoi.name)}</div>
+          <div class="dist">${m.dist.toFixed(1)} miles from ${escapeHtml(viewMode === 'compare' ? 'Richmond center' : currentPoi.name)}</div>
         </div>
       `).join('');
     }
@@ -952,7 +1314,12 @@ document.getElementById('btn-quick-search').addEventListener('click', () => {
 });
 
 document.getElementById('reset-btn').addEventListener('click', () => {
-  map.setView([currentPoi.lat, currentPoi.lon], DEFAULT_ZOOM);
+  if (viewMode === 'compare' && comparePoiMarkers.getLayers().length >= 2) {
+    const fg = L.featureGroup(comparePoiMarkers.getLayers());
+    map.fitBounds(fg.getBounds().pad(0.35), { maxZoom: 11 });
+  } else {
+    map.setView([currentPoi.lat, currentPoi.lon], DEFAULT_ZOOM);
+  }
 });
 
 // Handle Window Resize Adaptations
