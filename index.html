@@ -11,29 +11,38 @@
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   html, body, #map { width: 100%; height: 100%; overflow: hidden; background: #e5e7eb; }
   #sidebar {
-    position: fixed; top: 12px; left: 12px; width: 332px; max-width: calc(100vw - 24px);
+    position: fixed; top: 12px; left: 12px; width: 342px; max-width: calc(100vw - 24px);
     max-height: calc(100vh - 24px); overflow-y: auto; z-index: 1000;
     background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
     border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.18);
     padding: 14px; transition: transform 0.22s ease, opacity 0.2s ease;
   }
   #sidebar.hidden { transform: translateX(-115%); opacity: 0; pointer-events: none; }
-  .header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
-  .header h1 { font-size: 16px; font-weight: 700; color: #0f172a; line-height: 1.25; }
-  .header p { font-size: 11.5px; color: #475569; margin-top: 2px; }
-  .btn-hide {
-    border: none; background: #f1f5f9; color: #334155; font-size: 12px; font-weight: 600;
-    padding: 6px 10px; border-radius: 8px; cursor: pointer; white-space: nowrap;
+  .header { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; margin-bottom: 10px; }
+  .header h1 { font-size: 15.5px; font-weight: 700; color: #0f172a; line-height: 1.25; }
+  .header p { font-size: 11px; color: #475569; margin-top: 2px; }
+  .header-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+  .btn-icon {
+    border: none; background: #f1f5f9; color: #334155; font-size: 11.5px; font-weight: 600;
+    padding: 5px 8px; border-radius: 7px; cursor: pointer; white-space: nowrap;
   }
-  .btn-hide:hover { background: #e2e8f0; }
+  .btn-icon:hover { background: #e2e8f0; }
+  .btn-icon.copied { background: #dcfce7; color: #166534; }
   .section { margin-top: 11px; padding-top: 10px; border-top: 1px solid #e2e8f0; }
-  .label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #64748b; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+  .label {
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+    color: #64748b; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center;
+  }
+  .label-actions { display: flex; gap: 8px; text-transform: none; font-size: 11px; }
+  .label-link { color: #2563eb; cursor: pointer; font-weight: 600; }
+  .label-link:hover { text-decoration: underline; }
+  .label-link.danger { color: #dc2626; }
   .poi-select {
     width: 100%; padding: 8px 10px; border: 1.5px solid #cbd5e1; border-radius: 9px;
-    font-size: 13px; font-weight: 600; color: #0f172a; background: #fff; outline: none; cursor: pointer;
+    font-size: 12.5px; font-weight: 600; color: #0f172a; background: #fff; outline: none; cursor: pointer;
   }
   .poi-select:focus { border-color: #2563eb; }
-  .poi-status { font-size: 11px; color: #2563eb; margin-top: 4px; display: none; font-weight: 600; }
+  .poi-status { font-size: 11px; color: #2563eb; margin-top: 5px; display: none; font-weight: 600; }
   .poi-error {
     margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: #fef2f2;
     border: 1px solid #fecaca; color: #991b1b; font-size: 11.5px; line-height: 1.4; display: none;
@@ -41,7 +50,7 @@
   .search-wrap { position: relative; margin-top: 10px; }
   .search-input {
     width: 100%; padding: 9px 32px 9px 10px; border: 1.5px solid #cbd5e1; border-radius: 9px;
-    font-size: 13px; outline: none; background: #fff;
+    font-size: 12.5px; outline: none; background: #fff;
   }
   .search-input:focus { border-color: #2563eb; }
   .search-clear {
@@ -56,13 +65,13 @@
   .search-item:last-child { border-bottom: none; }
   .search-item:hover { background: #eff6ff; }
   .search-item .dist { color: #2563eb; font-weight: 600; font-size: 11px; }
-  .search-note { font-size: 11px; color: #64748b; margin-top: 4px; }
+  .search-note { font-size: 11px; color: #64748b; margin-top: 4px; line-height: 1.35; }
   .toggle-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+  .toggle-row.two { grid-template-columns: 1fr 1fr; }
   .pill-btn {
-    border: 1.5px solid #cbd5e1; background: #fff; color: #334155; padding: 7px 8px;
-    border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; text-align: center;
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155; padding: 7px 6px;
+    border-radius: 8px; font-size: 11.5px; font-weight: 600; cursor: pointer; text-align: center;
   }
-  .toggle-row .pill-btn { font-size: 11.5px; padding: 7px 4px; }
   .pill-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
   .basemap-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
   .basemap-row .pill-btn { font-size: 11px; padding: 6px 2px; }
@@ -76,28 +85,37 @@
   .band-left { display: flex; align-items: center; gap: 8px; font-weight: 600; color: #1e293b; }
   .swatch { width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.2); }
   .band-area { font-size: 11px; color: #64748b; }
-  .pin-list { display: flex; flex-direction: column; gap: 5px; max-height: 185px; overflow-y: auto; }
+  .pin-list { display: flex; flex-direction: column; gap: 5px; max-height: 200px; overflow-y: auto; }
   .pin-item {
     display: flex; align-items: center; justify-content: space-between; gap: 6px;
     padding: 6px 7px; border-radius: 8px; background: #f8fafc; border: 1px solid #e2e8f0;
     cursor: pointer; font-size: 12px;
   }
   .pin-item:hover { background: #eff6ff; border-color: #bfdbfe; }
+  .pin-item.fastest { border-color: #86efac; background: #f0fdf4; }
   .pin-left { display: flex; align-items: center; gap: 7px; min-width: 0; flex: 1; }
   .pin-badge {
     width: 20px; height: 20px; border-radius: 50%; color: #fff; font-size: 11px; font-weight: 700;
     display: flex; align-items: center; justify-content: center; flex-shrink: 0;
   }
   .pin-info { min-width: 0; flex: 1; }
+  .pin-title-row { display: flex; align-items: center; gap: 5px; min-width: 0; }
   .pin-title { font-weight: 600; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .pin-meta { font-size: 10.5px; color: #475569; margin-top: 1px; }
-  .pin-remove {
-    border: none; background: none; color: #94a3b8; font-size: 15px; font-weight: 700;
-    cursor: pointer; padding: 2px 5px; border-radius: 5px; line-height: 1; flex-shrink: 0;
+  .pin-fast-tag {
+    font-size: 9.5px; font-weight: 700; background: #16a34a; color: #fff;
+    padding: 1px 5px; border-radius: 99px; flex-shrink: 0;
   }
-  .pin-remove:hover { color: #dc2626; background: #fee2e2; }
-  .view-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 9px; }
-  .view-tabs .pill-btn { font-size: 11.5px; padding: 6px 6px; }
+  .pin-meta { font-size: 10.5px; color: #475569; margin-top: 1px; }
+  .pin-actions { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
+  .pin-btn-sm {
+    border: none; background: none; color: #94a3b8; font-size: 13px; font-weight: 700;
+    cursor: pointer; padding: 2px 4px; border-radius: 5px; line-height: 1;
+  }
+  .pin-btn-sm:hover { color: #0f172a; background: #e2e8f0; }
+  .pin-btn-sm.del:hover { color: #dc2626; background: #fee2e2; }
+  .view-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 6px; }
+  .view-tabs .pill-btn { font-size: 11px; padding: 6px 4px; }
+  .mode-hint { font-size: 11px; color: #475569; margin-bottom: 8px; line-height: 1.35; }
   .compare-add-row { display: flex; gap: 6px; }
   .compare-add-row .poi-select { flex: 1; min-width: 0; font-size: 12px; padding: 7px 8px; }
   .btn-add {
@@ -108,28 +126,36 @@
   .compare-chips { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
   .compare-chip {
     display: flex; align-items: center; justify-content: space-between; gap: 6px;
-    padding: 5px 8px; border-radius: 7px; background: #f8fafc; border: 1px solid #e2e8f0; font-size: 12px;
+    padding: 5px 8px; border-radius: 8px; background: #f8fafc; border: 1px solid #e2e8f0;
+    font-size: 12px; cursor: pointer; user-select: none;
   }
-  .compare-chip-left { display: flex; align-items: center; gap: 7px; min-width: 0; flex: 1; font-weight: 600; color: #0f172a; }
-  .compare-chip-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .compare-chip:hover { background: #eff6ff; border-color: #bfdbfe; }
+  .compare-chip.off { opacity: 0.45; }
+  .compare-chip-left { display: flex; align-items: center; gap: 7px; min-width: 0; flex: 1; }
+  .compare-chip-info { min-width: 0; flex: 1; }
+  .compare-chip-name { font-weight: 600; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .compare-chip-score { font-size: 10.5px; color: #475569; margin-top: 1px; }
   .compare-chip-dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
   .compare-chip-remove {
     border: none; background: none; color: #94a3b8; font-size: 15px; font-weight: 700;
-    cursor: pointer; padding: 0 4px; line-height: 1;
+    cursor: pointer; padding: 2px 4px; line-height: 1; flex-shrink: 0;
   }
   .compare-chip-remove:hover { color: #dc2626; }
-  .compare-controls-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
-  .compare-controls-grid .toggle-row { grid-template-columns: 1fr 1fr; gap: 4px; }
-  .compare-controls-grid .pill-btn { font-size: 11px; padding: 6px 4px; }
-  .compare-select-sm {
-    width: 100%; padding: 6px 8px; border: 1.5px solid #cbd5e1; border-radius: 8px;
-    font-size: 11.5px; font-weight: 600; color: #0f172a; background: #fff; outline: none; cursor: pointer;
+  .venn-box {
+    margin-top: 8px; padding: 8px; border-radius: 9px; background: #f8fafc; border: 1px solid #e2e8f0;
   }
-  .pin-scorecard { margin-top: 4px; display: flex; flex-direction: column; gap: 2px; }
-  .pin-score-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 10.5px; color: #334155; }
-  .pin-score-poi { display: flex; align-items: center; gap: 4px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .pin-score-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
-  .pin-score-vals { font-weight: 600; white-space: nowrap; color: #0f172a; }
+  .venn-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 5px; }
+  .venn-btn {
+    border: 1px solid #cbd5e1; background: #fff; color: #334155; padding: 4px 2px;
+    border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; text-align: center;
+  }
+  .venn-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+  .compare-home-card {
+    margin-top: 8px; padding: 7px 9px; border-radius: 9px; background: #eff6ff; border: 1px solid #bfdbfe;
+  }
+  .compare-home-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .compare-home-title { font-size: 12px; font-weight: 700; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .compare-summary { font-size: 11px; color: #1e3a8a; margin-top: 3px; font-weight: 600; }
   .slider { width: 100%; accent-color: #0f172a; cursor: pointer; }
   #floating-controls {
     position: fixed; top: 12px; left: 12px; z-index: 999; display: none; gap: 8px; flex-wrap: wrap;
@@ -164,6 +190,39 @@
     border-radius: 7px; padding: 4px 9px; font-size: 11px; color: #334155;
     box-shadow: 0 1px 4px rgba(0,0,0,0.12);
   }
+  .poi-pill-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 8px; border-radius: 99px; color: #fff; font-size: 11px; font-weight: 700;
+    border: 2px solid #fff; box-shadow: 0 3px 10px rgba(0,0,0,0.35); white-space: nowrap;
+  }
+  /* Welcome / Disclaimer Modal */
+  #welcome-modal {
+    position: fixed; inset: 0; z-index: 2000; background: rgba(15,23,42,0.55);
+    backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  #welcome-modal.visible { display: flex; }
+  .modal-card {
+    background: #fff; border-radius: 16px; max-width: 520px; width: 100%; max-height: 90vh;
+    overflow-y: auto; padding: 20px 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.3); color: #1e293b;
+  }
+  .modal-card h2 { font-size: 18px; font-weight: 800; color: #0f172a; margin-bottom: 4px; }
+  .modal-sub { font-size: 12.5px; color: #475569; margin-bottom: 12px; }
+  .modal-block { margin-top: 10px; padding-top: 10px; border-top: 1px solid #e2e8f0; font-size: 12.5px; line-height: 1.5; }
+  .modal-block h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: #0f172a; margin-bottom: 5px; }
+  .modal-block ul { padding-left: 17px; display: flex; flex-direction: column; gap: 4px; }
+  .modal-disclaimer {
+    margin-top: 10px; padding: 9px 11px; border-radius: 9px; background: #f8fafc;
+    border: 1px solid #e2e8f0; font-size: 11.5px; color: #475569; line-height: 1.45;
+  }
+  .modal-footer {
+    margin-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .modal-check { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #475569; cursor: pointer; }
+  .btn-primary {
+    border: none; background: #0f172a; color: #fff; font-size: 13px; font-weight: 700;
+    padding: 9px 18px; border-radius: 10px; cursor: pointer;
+  }
+  .btn-primary:hover { background: #1e293b; }
   @media (max-width: 768px) {
     #backdrop.visible { display: block; }
     #map-watermark { font-size: 10px; bottom: 22px; left: 8px; }
@@ -174,6 +233,36 @@
 <div id="map"></div>
 <div id="backdrop"></div>
 <div id="map-watermark"><strong>Matt Rogers</strong> &middot; Routing: OSM / Valhalla &middot; Search: Esri</div>
+
+<div id="welcome-modal">
+  <div class="modal-card">
+    <h2>Richmond Area Drive-Time Explorer</h2>
+    <div class="modal-sub">Created by <strong>Matt Rogers</strong> &middot; 32 Greater Richmond Destinations (5–60 min)</div>
+
+    <div class="modal-block">
+      <h3>What This Map Does &amp; How to Use It</h3>
+      <ul>
+        <li><strong>1 POI &middot; Multi-Addr:</strong> Pick one destination (e.g., RIC Airport) and pin multiple candidate houses or map clicks to compare Typical, Rush Hour, and Rush Hour Impact (ΔT) side-by-side.</li>
+        <li><strong>1 Addr &middot; Multi-POI:</strong> Pick 2–5 daily destinations. Before picking an address, drill down the 5–60 min <em>Venn diagram</em> to spot central neighborhoods. Enter 1 address and each destination auto-snaps to its matching commute zone.</li>
+        <li><strong>Zones &harr; Routes:</strong> Toggle between drive-time zones and fastest turn-by-turn road routes in either mode.</li>
+        <li><strong>Rename, Export &amp; Share:</strong> Click <strong>✎</strong> to label pins, <strong>CSV</strong> to export your shortlist, or <strong>🔗 Share</strong> to copy a link to your exact map view.</li>
+      </ul>
+    </div>
+
+    <div class="modal-disclaimer">
+      <strong>Accuracy &amp; Open-Source Notice:</strong> Drive-time zones and routes are modeled estimates built from open-source <strong>OpenStreetMap</strong> road data via <strong>Valhalla</strong> (not real-time traffic feeds). Actual commute times vary with weather, incidents, signals, and time of day. Provided free for personal, non-commercial exploration.<br><br>
+      <strong>Credits &amp; Licenses:</strong> Map design &copy; Matt Rogers &middot; Map data &copy; OpenStreetMap contributors (ODbL) &middot; Tiles &copy; CARTO &amp; OpenTopoMap &middot; Routing: Valhalla &middot; Address search: Esri World Geocoding Service.
+    </div>
+
+    <div class="modal-footer">
+      <label class="modal-check">
+        <input type="checkbox" id="welcome-dont-show" />
+        Don't show on future visits
+      </label>
+      <button class="btn-primary" id="btn-welcome-close">Explore Map</button>
+    </div>
+  </div>
+</div>
 
 <div id="floating-controls">
   <button class="float-btn" id="btn-show">☰ Controls</button>
@@ -187,15 +276,20 @@
       <h1>Richmond Drive Times</h1>
       <p>Pre-computed OSM network (5–60 min)</p>
     </div>
-    <button class="btn-hide" id="btn-hide">Hide ×</button>
+    <div class="header-actions">
+      <button class="btn-icon" id="btn-share" title="Copy shareable link">🔗 Share</button>
+      <button class="btn-icon" id="btn-info" title="About &amp; Disclaimer">?</button>
+      <button class="btn-icon" id="btn-hide">Hide ×</button>
+    </div>
   </div>
 
   <div>
-    <div class="label"><span>Destinations</span></div>
+    <div class="label"><span>Workflow Mode</span></div>
     <div class="view-tabs" id="view-tabs">
-      <button class="pill-btn active" data-view="single">Single POI</button>
-      <button class="pill-btn" data-view="compare">Compare (2–5)</button>
+      <button class="pill-btn active" data-view="single">1 POI · Multi-Addr</button>
+      <button class="pill-btn" data-view="compare">1 Addr · Multi-POI</button>
     </div>
+    <div class="mode-hint" id="mode-hint">Compare multiple addresses against one destination.</div>
 
     <div id="single-poi-controls">
       <select id="poi-select" class="poi-select">
@@ -209,25 +303,26 @@
         <button id="btn-compare-add" class="btn-add">+ Add</button>
       </div>
       <div id="compare-chips" class="compare-chips"></div>
-      <div class="compare-controls-grid">
-        <div class="toggle-row" id="compare-traffic-row">
-          <button class="pill-btn active" data-ctraffic="typical">Typical</button>
-          <button class="pill-btn" data-ctraffic="rush">Rush</button>
+
+      <div id="compare-home-card" class="compare-home-card" style="display:none;">
+        <div class="compare-home-top">
+          <span class="compare-home-title" id="compare-home-title">🏠 Address</span>
+          <div class="pin-actions">
+            <button class="pin-btn-sm" id="btn-compare-rename" title="Rename address">✎</button>
+            <button class="pin-btn-sm" id="btn-compare-csv" title="Export CSV" style="font-size:11px;color:#2563eb;">CSV</button>
+            <button class="pin-btn-sm del" id="btn-compare-clear" title="Clear address">&times;</button>
+          </div>
         </div>
-        <select id="compare-threshold-select" class="compare-select-sm" title="Sweet-spot zone overlay">
-          <option value="5">Overlay: 5 min</option>
-          <option value="10">Overlay: 10 min</option>
-          <option value="15">Overlay: 15 min</option>
-          <option value="20">Overlay: 20 min</option>
-          <option value="25" selected>Overlay: 25 min</option>
-          <option value="30">Overlay: 30 min</option>
-          <option value="35">Overlay: 35 min</option>
-          <option value="40">Overlay: 40 min</option>
-          <option value="45">Overlay: 45 min</option>
-          <option value="50">Overlay: 50 min</option>
-          <option value="55">Overlay: 55 min</option>
-          <option value="60">Overlay: 60 min</option>
-        </select>
+        <div class="compare-summary" id="compare-summary"></div>
+      </div>
+
+      <div id="compare-venn-box" class="venn-box">
+        <div class="label" style="margin-bottom:2px;">
+          <span>Venn Zone Drill-Down</span>
+          <span id="compare-venn-val" style="color:#0f172a;text-transform:none;">60 min</span>
+        </div>
+        <div class="search-note" style="margin-top:0;">No address set—pick a band to find central overlap, or enter an address to auto-snap.</div>
+        <div class="venn-grid" id="compare-venn-grid"></div>
       </div>
     </div>
 
@@ -247,24 +342,31 @@
   <div class="section" id="saved-pins-section" style="display:none;">
     <div class="label">
       <span id="saved-pins-heading">Saved Locations (0)</span>
-      <span id="clear-pins" style="color:#dc2626;cursor:pointer;text-transform:none;">Clear All</span>
+      <div class="label-actions">
+        <span id="export-csv" class="label-link">CSV</span>
+        <span id="clear-pins" class="label-link danger">Clear All</span>
+      </div>
     </div>
     <div class="pin-list" id="pin-list-container"></div>
   </div>
 
-  <div class="section" id="single-mode-section">
-    <div class="label"><span>Map Mode</span></div>
-    <div class="toggle-row">
+  <div class="section">
+    <div class="label"><span>Map Display &amp; Traffic</span></div>
+    <div class="toggle-row two" id="display-toggle-row" style="margin-bottom:6px;">
+      <button class="pill-btn active" data-display="zones">Zones</button>
+      <button class="pill-btn" data-display="routes">Fastest Routes</button>
+    </div>
+    <div class="toggle-row" id="traffic-mode-row">
       <button class="pill-btn active" data-mode="typical">Typical</button>
       <button class="pill-btn" data-mode="rush">Rush Hour</button>
-      <button class="pill-btn" data-mode="delta">Impact (ΔT)</button>
+      <button class="pill-btn" data-mode="delta" id="btn-delta-mode">Impact (ΔT)</button>
     </div>
   </div>
 
   <div class="section" id="single-bands-section">
     <div class="label">
       <span id="bands-heading">Drive-Time Zones</span>
-      <span id="toggle-all" style="color:#2563eb;cursor:pointer;text-transform:none;">Toggle All</span>
+      <span id="toggle-all" class="label-link" style="text-transform:none;">Toggle All</span>
     </div>
     <div class="band-list" id="band-items-container"></div>
   </div>
@@ -303,23 +405,16 @@ const palette = {
   60: '#f43f5e'
 };
 const deltaPalette = {
-  0: '#22c55e',
-  5: '#84cc16',
-  10: '#eab308',
-  15: '#f97316',
-  20: '#ef4444',
-  25: '#991b1b'
+  0: '#22c55e', 5: '#84cc16', 10: '#eab308',
+  15: '#f97316', 20: '#ef4444', 25: '#991b1b'
 };
 const deltaLabels = {
-  0: '+0 min (Minimal)',
-  5: '+5 min (Light)',
-  10: '+10 min (Moderate)',
-  15: '+15 min (Heavy)',
-  20: '+20 min (Severe)',
-  25: '+25+ min (Extreme)'
+  0: '+0 min (Minimal)', 5: '+5 min (Light)', 10: '+10 min (Moderate)',
+  15: '+15 min (Heavy)', 20: '+20 min (Severe)', 25: '+25+ min (Extreme)'
 };
+const allMinutes = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60];
 
-// Init Map (expanded western bounds so sidebar never blocks centering on western POIs)
+// Init Map
 const defaultCenter = [37.5052, -77.3197];
 const DEFAULT_ZOOM = 9;
 const mapBounds = L.latLngBounds([35.40, -81.20], [39.60, -74.80]);
@@ -354,25 +449,26 @@ const tiles = {
 };
 tiles.light.addTo(map);
 
-// Multi-POI & Compare State
+// App State
+const PINS_STORAGE_KEY = 'richmond_drive_time_pins_v1';
+const COMPARE_STORAGE_KEY = 'richmond_compare_pois_v1';
+const COMPARE_HOME_KEY = 'richmond_compare_home_v1';
+const WELCOME_KEY = 'richmond_welcome_dismissed_v1';
+
+const pinColors = ['#ef4444', '#2563eb', '#16a34a', '#d97706', '#7c3aed', '#db2777', '#0891b2', '#ea580c'];
+const compareColors = ['#2563eb', '#16a34a', '#d97706', '#9333ea', '#e11d48'];
+
 let viewMode = 'single'; // 'single' | 'compare'
+let displayMode = 'zones'; // 'zones' | 'routes'
+let currentMode = 'typical'; // 'typical' | 'rush' | 'delta'
+let currentOpacity = 0.20;
+
 let poiManifest = [];
 let currentPoi = { id: 'ric', name: 'Richmond International Airport (RIC)', icon: '✈', lat: 37.5052, lon: -77.3197 };
 let poiMarker = null;
 const poiCache = {};
 let zoneData = null;
 
-const COMPARE_STORAGE_KEY = 'richmond_compare_pois_v1';
-const compareColors = ['#2563eb', '#16a34a', '#d97706', '#9333ea', '#e11d48'];
-let comparePoiIds = [];
-let compareTraffic = 'typical';
-let compareThreshold = 25;
-let compareLayerGroup = L.layerGroup();
-let comparePoiMarkers = L.layerGroup();
-
-// Layer State
-let currentMode = 'typical';
-let currentOpacity = 0.20;
 let activeTimeBands = {
   5: false, 10: false, 15: false, 20: false, 25: false, 30: false,
   35: false, 40: false, 45: false, 50: false, 55: false, 60: true
@@ -384,14 +480,36 @@ let layerGroups = {
   delta: L.layerGroup()
 };
 
-// Multi-Pin Saved Locations
-const PINS_STORAGE_KEY = 'richmond_drive_time_pins_v1';
-const pinColors = ['#ef4444', '#2563eb', '#16a34a', '#d97706', '#7c3aed', '#db2777', '#0891b2', '#ea580c'];
 let savedPins = [];
 let nextPinId = 1;
 
+let comparePoiIds = [];
+let compareVisible = {};
+let compareVennBand = 60;
+let compareHome = null; // { title, lat, lon, marker }
+let compareLayerGroup = L.layerGroup();
+let comparePoiMarkers = L.layerGroup();
+
+const routeCache = {};
+let routeLayerGroup = L.layerGroup();
+let routeRenderSeq = 0;
+
 function escapeHtml(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function makePinIcon(num, color) {
+  return L.divIcon({
+    html: `<div style="width:22px;height:22px;background:${color};border:2px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;box-shadow:0 3px 8px rgba(0,0,0,0.38);">${num}</div>`,
+    className: '', iconSize: [22, 22], iconAnchor: [11, 11]
+  });
+}
+
+function makeHomeIcon() {
+  return L.divIcon({
+    html: `<div style="width:28px;height:28px;background:#0f172a;border:2.5px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;box-shadow:0 4px 10px rgba(0,0,0,0.4);">🏠</div>`,
+    className: '', iconSize: [28, 28], iconAnchor: [14, 14]
+  });
 }
 
 function updatePoiMarker(poi) {
@@ -405,13 +523,249 @@ function updatePoiMarker(poi) {
     .bindPopup(`<b>${escapeHtml(poi.name)}</b><br>Active Destination`);
 }
 
-function makePinIcon(num, color) {
-  return L.divIcon({
-    html: `<div style="width:22px;height:22px;background:${color};border:2px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;box-shadow:0 3px 8px rgba(0,0,0,0.38);">${num}</div>`,
-    className: '', iconSize: [22, 22], iconAnchor: [11, 11]
-  });
+// Geo Helpers & Point-in-Polygon
+function clientHaversine(lat1, lon1, lat2, lon2) {
+  const R = 3958.8;
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+  const dLon = (lon2 - lon1) * Math.PI / 180;
+  const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+            Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+            Math.sin(dLon/2) * Math.sin(dLon/2);
+  return 2 * R * Math.asin(Math.sqrt(a));
 }
 
+function pointInRing(pt, ring) {
+  let inside = false;
+  const x = pt[0], y = pt[1];
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const xi = ring[i][0], yi = ring[i][1];
+    const xj = ring[j][0], yj = ring[j][1];
+    const intersect = ((yi > y) !== (yj > y)) &&
+      (x < (xj - xi) * (y - yi) / (yj - yi) + xi);
+    if (intersect) inside = !inside;
+  }
+  return inside;
+}
+
+function pointInPolygonCoords(pt, rings) {
+  if (!rings || rings.length === 0) return false;
+  if (!pointInRing(pt, rings[0])) return false;
+  for (let i = 1; i < rings.length; i++) {
+    if (pointInRing(pt, rings[i])) return false;
+  }
+  return true;
+}
+
+function pointInGeoJSONGeometry(pt, geom) {
+  if (!geom) return false;
+  if (geom.type === 'Polygon') return pointInPolygonCoords(pt, geom.coordinates);
+  if (geom.type === 'MultiPolygon') {
+    for (let poly of geom.coordinates) {
+      if (pointInPolygonCoords(pt, poly)) return true;
+    }
+  }
+  return false;
+}
+
+function evaluateTravelTimeInData(dataObj, lat, lon, mode) {
+  if (!dataObj || !dataObj[mode]) return null;
+  const sortedBands = [...dataObj[mode]].sort((a, b) => a.minutes - b.minutes);
+  for (let feat of sortedBands) {
+    if (pointInGeoJSONGeometry([lon, lat], feat.geometry)) {
+      return feat.minutes;
+    }
+  }
+  return null;
+}
+
+function evaluateDeltaBucketInData(dataObj, lat, lon) {
+  if (!dataObj || !dataObj.delta) return null;
+  for (let feat of dataObj.delta) {
+    if (pointInGeoJSONGeometry([lon, lat], feat.geometry)) {
+      return feat.delta;
+    }
+  }
+  return null;
+}
+
+function getDeltaBucketInData(dataObj, lat, lon, typicalT, rushT) {
+  if (!typicalT) return null;
+  const polyBucket = evaluateDeltaBucketInData(dataObj, lat, lon);
+  if (polyBucket !== null) return polyBucket;
+  if (rushT) {
+    const d = Math.max(0, rushT - typicalT);
+    const rounded = Math.round(d / 5) * 5;
+    return rounded > 25 ? 25 : rounded;
+  }
+  const minD = Math.max(5, 65 - typicalT);
+  return minD >= 25 ? 25 : minD;
+}
+
+function evaluateLocalTravelTime(lat, lon, mode = currentMode) {
+  return evaluateTravelTimeInData(zoneData, lat, lon, mode);
+}
+
+function formatTimeLabel(mins) {
+  return mins ? `~${mins} mins or less` : '&gt; 60 mins';
+}
+
+function formatDeltaLabel(lat, lon, typicalT, rushT, dataObj = zoneData) {
+  const bucket = getDeltaBucketInData(dataObj, lat, lon, typicalT, rushT);
+  if (bucket === null) return 'Outside 60-min typical range';
+  return deltaLabels[bucket];
+}
+
+function formatDeltaShort(lat, lon, typicalT, rushT, dataObj = zoneData) {
+  const bucket = getDeltaBucketInData(dataObj, lat, lon, typicalT, rushT);
+  if (bucket === null) return '>60m typ';
+  return bucket >= 25 ? '+25+m' : `+${bucket}m`;
+}
+
+// Valhalla Route Fetching & Polyline-6 Decoder
+function decodePolyline6(str) {
+  let index = 0, lat = 0, lng = 0, coordinates = [];
+  const factor = 1e6;
+  while (index < str.length) {
+    let shift = 0, result = 0, byte = null;
+    do {
+      byte = str.charCodeAt(index++) - 63;
+      result |= (byte & 0x1f) << shift;
+      shift += 5;
+    } while (byte >= 0x20);
+    lat += ((result & 1) ? ~(result >> 1) : (result >> 1));
+
+    shift = 0; result = 0;
+    do {
+      byte = str.charCodeAt(index++) - 63;
+      result |= (byte & 0x1f) << shift;
+      shift += 5;
+    } while (byte >= 0x20);
+    lng += ((result & 1) ? ~(result >> 1) : (result >> 1));
+
+    coordinates.push([lat / factor, lng / factor]);
+  }
+  return coordinates;
+}
+
+async function fetchValhallaRoute(fromLat, fromLon, toLat, toLon, trafficMode) {
+  const tMode = trafficMode === 'rush' ? 'rush' : 'typical';
+  const key = `${fromLat.toFixed(5)},${fromLon.toFixed(5)}->${toLat.toFixed(5)},${toLon.toFixed(5)}:${tMode}`;
+  if (routeCache[key]) return routeCache[key];
+
+  const payload = {
+    locations: [
+      { lat: fromLat, lon: fromLon },
+      { lat: toLat, lon: toLon }
+    ],
+    costing: 'auto',
+    units: 'miles'
+  };
+  if (tMode === 'rush') {
+    payload.costing_options = {
+      auto: { top_speed: 64, maneuver_penalty: 20, gate_penalty: 300 }
+    };
+  }
+  const res = await fetch('https://valhalla1.openstreetmap.de/route', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const data = await res.json();
+  const leg = data.trip && data.trip.legs && data.trip.legs[0];
+  const summary = data.trip && data.trip.summary;
+  if (!leg || !leg.shape || !summary) throw new Error('No route returned');
+
+  const result = {
+    coords: decodePolyline6(leg.shape),
+    minutes: Math.round(summary.time / 60),
+    miles: summary.length
+  };
+  routeCache[key] = result;
+  return result;
+}
+
+async function renderRoutes() {
+  const seq = ++routeRenderSeq;
+  routeLayerGroup.clearLayers();
+  const statusEl = document.getElementById('poi-status');
+  const errEl = document.getElementById('poi-error');
+  errEl.style.display = 'none';
+
+  if (displayMode !== 'routes') {
+    if (map.hasLayer(routeLayerGroup)) map.removeLayer(routeLayerGroup);
+    return;
+  }
+
+  const trafficForRoute = currentMode === 'rush' ? 'rush' : 'typical';
+  const pairs = [];
+  if (viewMode === 'single') {
+    savedPins.forEach((pin, idx) => {
+      pairs.push({
+        fromLat: pin.lat, fromLon: pin.lon, fromLabel: pin.title,
+        toLat: currentPoi.lat, toLon: currentPoi.lon, toLabel: currentPoi.name,
+        color: pinColors[idx % pinColors.length],
+        poiId: currentPoi.id
+      });
+    });
+  } else if (compareHome) {
+    comparePoiIds.forEach((id, idx) => {
+      if (compareVisible[id] === false) return;
+      const meta = poiManifest.find(p => p.id === id);
+      if (!meta) return;
+      pairs.push({
+        fromLat: compareHome.lat, fromLon: compareHome.lon, fromLabel: compareHome.title,
+        toLat: meta.lat, toLon: meta.lon, toLabel: meta.name,
+        color: compareColors[idx % compareColors.length],
+        poiId: id
+      });
+    });
+  }
+
+  if (pairs.length === 0) {
+    statusEl.style.display = 'block';
+    statusEl.textContent = viewMode === 'single'
+      ? 'Add or click an address to draw fastest routes.'
+      : 'Enter 1 address or click the map to draw routes to your POIs.';
+    return;
+  }
+
+  statusEl.style.display = 'block';
+  statusEl.textContent = `Calculating ${pairs.length} fastest route${pairs.length > 1 ? 's' : ''}...`;
+  try {
+    const results = await Promise.all(
+      pairs.map(p => fetchValhallaRoute(p.fromLat, p.fromLon, p.toLat, p.toLon, trafficForRoute)
+        .then(r => ({ pair: p, route: r }))
+        .catch(() => null))
+    );
+    if (seq !== routeRenderSeq || displayMode !== 'routes') return;
+
+    const routeMinutesByPoi = {};
+    results.forEach(item => {
+      if (!item) return;
+      const { pair, route } = item;
+      routeMinutesByPoi[pair.poiId] = route;
+      const line = L.polyline(route.coords, {
+        color: pair.color,
+        weight: 4.5,
+        opacity: 0.85
+      }).bindPopup(
+        `<b>${escapeHtml(pair.fromLabel)} &rarr; ${escapeHtml(pair.toLabel)}</b><br>` +
+        `Modeled (${trafficForRoute === 'rush' ? 'Rush Hour' : 'Typical'}): <b>${route.minutes} min</b> &middot; ${route.miles.toFixed(1)} mi`
+      );
+      routeLayerGroup.addLayer(line);
+    });
+    if (!map.hasLayer(routeLayerGroup)) routeLayerGroup.addTo(map);
+    if (viewMode === 'compare') renderCompareMarkers(routeMinutesByPoi);
+  } catch (err) {
+    errEl.textContent = 'Could not load live route from Valhalla.';
+    errEl.style.display = 'block';
+  } finally {
+    if (seq === routeRenderSeq) statusEl.style.display = 'none';
+  }
+}
+
+// Single-POI Layers & Popups
 function getActiveMap(mode = currentMode) {
   return mode === 'delta' ? activeDeltaBands : activeTimeBands;
 }
@@ -509,6 +863,15 @@ function renderUI() {
 }
 
 function updateLayers() {
+  ['typical', 'rush', 'delta'].forEach(m => {
+    layerGroups[m].eachLayer(layer => {
+      if (m !== currentMode || viewMode !== 'single' || displayMode !== 'zones') {
+        if (map.hasLayer(layer)) map.removeLayer(layer);
+      }
+    });
+  });
+  if (viewMode !== 'single' || displayMode !== 'zones') return;
+
   const activeGroup = layerGroups[currentMode];
   const activeMap = getActiveMap(currentMode);
   activeGroup.eachLayer(layer => {
@@ -522,141 +885,52 @@ function updateLayers() {
 }
 
 function setMode(mode) {
-  layerGroups[currentMode].eachLayer(layer => {
-    if (map.hasLayer(layer)) map.removeLayer(layer);
-  });
   currentMode = mode;
-  updateLayers();
-  renderUI();
-  refreshAllPinPopups();
-}
+  document.querySelectorAll('#traffic-mode-row .pill-btn').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-mode') === mode);
+  });
 
-// Haversine on Client
-function clientHaversine(lat1, lon1, lat2, lon2) {
-  const R = 3958.8;
-  const dLat = (lat2 - lat1) * Math.PI / 180;
-  const dLon = (lon2 - lon1) * Math.PI / 180;
-  const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
-            Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
-            Math.sin(dLon/2) * Math.sin(dLon/2);
-  return 2 * R * Math.asin(Math.sqrt(a));
-}
-
-// GeoJSON Point-in-Polygon (supports Polygon with holes and MultiPolygon)
-function pointInRing(pt, ring) {
-  let inside = false;
-  const x = pt[0], y = pt[1];
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const xi = ring[i][0], yi = ring[i][1];
-    const xj = ring[j][0], yj = ring[j][1];
-    const intersect = ((yi > y) !== (yj > y)) &&
-      (x < (xj - xi) * (y - yi) / (yj - yi) + xi);
-    if (intersect) inside = !inside;
+  if (viewMode === 'single') {
+    updateLayers();
+    renderUI();
+    refreshAllPinPopups();
+    renderSavedPins();
+    if (displayMode === 'routes') renderRoutes();
+  } else {
+    renderCompareControls();
+    renderCompareMap();
+    if (displayMode === 'routes') renderRoutes();
   }
-  return inside;
 }
 
-function pointInPolygonCoords(pt, rings) {
-  if (!rings || rings.length === 0) return false;
-  if (!pointInRing(pt, rings[0])) return false;
-  for (let i = 1; i < rings.length; i++) {
-    if (pointInRing(pt, rings[i])) return false;
-  }
-  return true;
-}
-
-function pointInGeoJSONGeometry(pt, geom) {
-  if (!geom) return false;
-  if (geom.type === 'Polygon') return pointInPolygonCoords(pt, geom.coordinates);
-  if (geom.type === 'MultiPolygon') {
-    for (let poly of geom.coordinates) {
-      if (pointInPolygonCoords(pt, poly)) return true;
-    }
-  }
-  return false;
-}
-
-function evaluateTravelTimeInData(dataObj, lat, lon, mode) {
-  if (!dataObj || !dataObj[mode]) return null;
-  const sortedBands = [...dataObj[mode]].sort((a, b) => a.minutes - b.minutes);
-  for (let feat of sortedBands) {
-    if (pointInGeoJSONGeometry([lon, lat], feat.geometry)) {
-      return feat.minutes;
-    }
-  }
-  return null;
-}
-
-function evaluateDeltaBucketInData(dataObj, lat, lon) {
-  if (!dataObj || !dataObj.delta) return null;
-  for (let feat of dataObj.delta) {
-    if (pointInGeoJSONGeometry([lon, lat], feat.geometry)) {
-      return feat.delta;
-    }
-  }
-  return null;
-}
-
-function getDeltaBucketInData(dataObj, lat, lon, typicalT, rushT) {
-  if (!typicalT) return null;
-  const polyBucket = evaluateDeltaBucketInData(dataObj, lat, lon);
-  if (polyBucket !== null) return polyBucket;
-  if (rushT) {
-    const d = Math.max(0, rushT - typicalT);
-    const rounded = Math.round(d / 5) * 5;
-    return rounded > 25 ? 25 : rounded;
-  }
-  const minD = Math.max(5, 65 - typicalT);
-  return minD >= 25 ? 25 : minD;
-}
-
-function evaluateLocalTravelTime(lat, lon, mode = currentMode) {
-  return evaluateTravelTimeInData(zoneData, lat, lon, mode);
-}
-
-function evaluateDeltaBucket(lat, lon) {
-  return evaluateDeltaBucketInData(zoneData, lat, lon);
-}
-
-function formatTimeLabel(mins) {
-  return mins ? `~${mins} mins or less` : '&gt; 60 mins';
-}
-
-function getDeltaBucketForPoint(lat, lon, typicalT, rushT) {
-  return getDeltaBucketInData(zoneData, lat, lon, typicalT, rushT);
-}
-
-function formatDeltaLabel(lat, lon, typicalT, rushT, dataObj = zoneData) {
-  const bucket = getDeltaBucketInData(dataObj, lat, lon, typicalT, rushT);
-  if (bucket === null) return 'Outside 60-min typical range';
-  return deltaLabels[bucket];
-}
-
-function formatDeltaShort(lat, lon, typicalT, rushT, dataObj = zoneData) {
-  const bucket = getDeltaBucketInData(dataObj, lat, lon, typicalT, rushT);
-  if (bucket === null) return '>60m typ';
-  return bucket >= 25 ? '+25+m' : `+${bucket}m`;
-}
-
-function buildMarkerPopup(title, lat, lon, dist) {
+function setDisplayMode(mode) {
+  displayMode = mode;
+  document.querySelectorAll('#display-toggle-row .pill-btn').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-display') === mode);
+  });
+  document.getElementById('single-bands-section').style.display =
+    (viewMode === 'single' && displayMode === 'zones') ? 'block' : 'none';
   if (viewMode === 'compare') {
-    if (comparePoiIds.length === 0) {
-      return `<b>${escapeHtml(title)}</b><br>Add 2–5 destinations in the sidebar to compare commutes.`;
-    }
-    const rows = comparePoiIds.map((id, idx) => {
-      const meta = poiManifest.find(p => p.id === id) || { name: id, icon: '📍' };
-      const dataObj = poiCache[id];
-      const typT = evaluateTravelTimeInData(dataObj, lat, lon, 'typical');
-      const rushT = evaluateTravelTimeInData(dataObj, lat, lon, 'rush');
-      const typStr = typT ? `~${typT}m` : '&gt;60m';
-      const rushStr = rushT ? `~${rushT}m` : '&gt;60m';
-      const dStr = formatDeltaShort(lat, lon, typT, rushT, dataObj);
-      const color = compareColors[idx % compareColors.length];
-      return `<div style="margin-top:3px;"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${color};margin-right:4px;"></span><b>${escapeHtml(meta.name)}:</b> ${typStr} typ / ${rushStr} rush (${escapeHtml(dStr)})</div>`;
-    }).join('');
-    return `<b>${escapeHtml(title)}</b><div style="font-size:11.5px;margin-top:3px;">${rows}</div>`;
+    document.getElementById('compare-venn-box').style.display =
+      (!compareHome && displayMode === 'zones') ? 'block' : 'none';
   }
 
+  if (displayMode === 'zones') {
+    routeRenderSeq++;
+    routeLayerGroup.clearLayers();
+    if (map.hasLayer(routeLayerGroup)) map.removeLayer(routeLayerGroup);
+    document.getElementById('poi-status').style.display = 'none';
+    if (viewMode === 'single') updateLayers();
+    else renderCompareMap();
+  } else {
+    if (viewMode === 'single') updateLayers();
+    else renderCompareMap();
+    renderRoutes();
+  }
+}
+
+// Saved Pins (1 POI · Multi-Addr)
+function buildMarkerPopup(title, lat, lon, dist) {
   const typicalT = evaluateLocalTravelTime(lat, lon, 'typical');
   const rushT = evaluateLocalTravelTime(lat, lon, 'rush');
   const deltaText = formatDeltaLabel(lat, lon, typicalT, rushT);
@@ -693,7 +967,7 @@ function renderSavedPins() {
   const section = document.getElementById('saved-pins-section');
   const heading = document.getElementById('saved-pins-heading');
   const container = document.getElementById('pin-list-container');
-  if (savedPins.length === 0) {
+  if (viewMode !== 'single' || savedPins.length === 0) {
     section.style.display = 'none';
     container.innerHTML = '';
     return;
@@ -702,58 +976,68 @@ function renderSavedPins() {
   heading.textContent = `Saved Locations (${savedPins.length})`;
   container.innerHTML = '';
 
+  // Find fastest pin in active mode
+  let bestVal = Infinity;
+  let fastestId = null;
+  if (savedPins.length >= 2) {
+    savedPins.forEach(pin => {
+      const val = currentMode === 'rush'
+        ? (pin.rushT || 999)
+        : (currentMode === 'delta'
+          ? (getDeltaBucketInData(zoneData, pin.lat, pin.lon, pin.typicalT, pin.rushT) ?? 999)
+          : (pin.typicalT || 999));
+      if (val < bestVal) {
+        bestVal = val;
+        fastestId = pin.id;
+      }
+    });
+    if (bestVal >= 999) fastestId = null;
+  }
+
   savedPins.forEach((pin, idx) => {
     const num = idx + 1;
     const color = pinColors[idx % pinColors.length];
-
-    let metaHtml = '';
-    if (viewMode === 'compare') {
-      if (comparePoiIds.length === 0) {
-        metaHtml = '<div class="pin-meta">Select 2–5 POIs to compare</div>';
-      } else {
-        const scoreRows = comparePoiIds.map((id, cIdx) => {
-          const meta = poiManifest.find(p => p.id === id) || { name: id, icon: '📍' };
-          const dataObj = poiCache[id];
-          const typT = evaluateTravelTimeInData(dataObj, pin.lat, pin.lon, 'typical');
-          const rushT = evaluateTravelTimeInData(dataObj, pin.lat, pin.lon, 'rush');
-          const typStr = typT ? `${typT}m` : '>60m';
-          const rushStr = rushT ? `${rushT}m` : '>60m';
-          const dStr = formatDeltaShort(pin.lat, pin.lon, typT, rushT, dataObj);
-          const cColor = compareColors[cIdx % compareColors.length];
-          return `
-            <div class="pin-score-row">
-              <span class="pin-score-poi"><span class="pin-score-dot" style="background:${cColor}"></span>${escapeHtml(meta.name)}</span>
-              <span class="pin-score-vals">${typStr} / ${rushStr} (${escapeHtml(dStr)})</span>
-            </div>
-          `;
-        }).join('');
-        metaHtml = `<div class="pin-scorecard">${scoreRows}</div>`;
-      }
-    } else {
-      const typStr = pin.typicalT ? `~${pin.typicalT}m` : '>60m';
-      const rushStr = pin.rushT ? `~${pin.rushT}m` : '>60m';
-      const deltaStr = formatDeltaShort(pin.lat, pin.lon, pin.typicalT, pin.rushT);
-      metaHtml = `<div class="pin-meta">Typ: ${typStr} &middot; Rush: ${rushStr} &middot; ΔT: ${deltaStr}</div>`;
-    }
+    const typStr = pin.typicalT ? `~${pin.typicalT}m` : '>60m';
+    const rushStr = pin.rushT ? `~${pin.rushT}m` : '>60m';
+    const deltaStr = formatDeltaShort(pin.lat, pin.lon, pin.typicalT, pin.rushT);
+    const isFastest = pin.id === fastestId;
 
     const item = document.createElement('div');
-    item.className = 'pin-item';
+    item.className = `pin-item ${isFastest ? 'fastest' : ''}`;
     item.innerHTML = `
       <div class="pin-left">
         <div class="pin-badge" style="background:${color}">${num}</div>
         <div class="pin-info">
-          <div class="pin-title">${escapeHtml(pin.title)}</div>
-          ${metaHtml}
+          <div class="pin-title-row">
+            <span class="pin-title">${escapeHtml(pin.title)}</span>
+            ${isFastest ? '<span class="pin-fast-tag">★ Fastest</span>' : ''}
+          </div>
+          <div class="pin-meta">Typ: ${typStr} &middot; Rush: ${rushStr} &middot; ΔT: ${deltaStr}</div>
         </div>
       </div>
-      <button class="pin-remove" title="Remove location">&times;</button>
+      <div class="pin-actions">
+        <button class="pin-btn-sm edit" title="Rename">✎</button>
+        <button class="pin-btn-sm del" title="Remove">&times;</button>
+      </div>
     `;
+
     item.addEventListener('click', (e) => {
-      if (e.target.closest('.pin-remove')) return;
+      if (e.target.closest('.pin-actions')) return;
       map.setView([pin.lat, pin.lon], Math.max(map.getZoom(), 12));
       pin.marker.openPopup();
     });
-    item.querySelector('.pin-remove').addEventListener('click', (e) => {
+    item.querySelector('.edit').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const next = prompt('Rename location:', pin.title);
+      if (next && next.trim()) {
+        pin.title = next.trim();
+        pin.marker.setPopupContent(buildMarkerPopup(pin.title, pin.lat, pin.lon, pin.dist));
+        savePinsToStorage();
+        renderSavedPins();
+        if (displayMode === 'routes') renderRoutes();
+      }
+    });
+    item.querySelector('.del').addEventListener('click', (e) => {
       e.stopPropagation();
       removePin(pin.id);
     });
@@ -769,15 +1053,16 @@ function addPin(title, lat, lon, openPopup = true, save = true) {
   const typicalT = evaluateLocalTravelTime(lat, lon, 'typical');
   const rushT = evaluateLocalTravelTime(lat, lon, 'rush');
 
-  const marker = L.marker([lat, lon], { icon: makePinIcon(num, color) }).addTo(map);
+  const marker = L.marker([lat, lon], { icon: makePinIcon(num, color) });
+  if (viewMode === 'single') marker.addTo(map);
   marker.bindPopup(buildMarkerPopup(title, lat, lon, dist));
-  if (openPopup) marker.openPopup();
+  if (openPopup && viewMode === 'single') marker.openPopup();
 
   savedPins.push({ id: nextPinId++, title, lat, lon, dist, typicalT, rushT, marker });
   if (save) savePinsToStorage();
 
-  // Additive auto-layer: automatically turn on the smallest band containing the newly pinned address
-  if (openPopup && viewMode === 'single' && (currentMode === 'typical' || currentMode === 'rush')) {
+  // Additive auto-layer in Single POI Zones mode
+  if (openPopup && viewMode === 'single' && displayMode === 'zones' && (currentMode === 'typical' || currentMode === 'rush')) {
     const matched = currentMode === 'typical' ? typicalT : rushT;
     if (matched && !activeTimeBands[matched]) {
       activeTimeBands[matched] = true;
@@ -787,25 +1072,28 @@ function addPin(title, lat, lon, openPopup = true, save = true) {
   }
 
   renderSavedPins();
+  if (viewMode === 'single' && displayMode === 'routes') renderRoutes();
 }
 
 function removePin(id) {
   const idx = savedPins.findIndex(p => p.id === id);
   if (idx === -1) return;
-  map.removeLayer(savedPins[idx].marker);
+  if (map.hasLayer(savedPins[idx].marker)) map.removeLayer(savedPins[idx].marker);
   savedPins.splice(idx, 1);
   savedPins.forEach((pin, i) => {
     pin.marker.setIcon(makePinIcon(i + 1, pinColors[i % pinColors.length]));
   });
   savePinsToStorage();
   renderSavedPins();
+  if (viewMode === 'single' && displayMode === 'routes') renderRoutes();
 }
 
 function clearAllPins() {
-  savedPins.forEach(pin => map.removeLayer(pin.marker));
+  savedPins.forEach(pin => { if (map.hasLayer(pin.marker)) map.removeLayer(pin.marker); });
   savedPins = [];
   savePinsToStorage();
   renderSavedPins();
+  if (viewMode === 'single' && displayMode === 'routes') renderRoutes();
 }
 
 function refreshAllPinPopups() {
@@ -829,7 +1117,376 @@ function loadSavedPins() {
   } catch (e) {}
 }
 
-// Address Search via ArcGIS World Geocoding Service scoped to ~75 miles around active POI (or Richmond center in Compare mode)
+// 1 Addr · Multi-POI (Venn Diagram -> Auto-Snap)
+function saveComparePois() {
+  try { localStorage.setItem(COMPARE_STORAGE_KEY, JSON.stringify(comparePoiIds)); } catch (e) {}
+}
+
+function saveCompareHome() {
+  try {
+    if (compareHome) {
+      localStorage.setItem(COMPARE_HOME_KEY, JSON.stringify({ title: compareHome.title, lat: compareHome.lat, lon: compareHome.lon }));
+    } else {
+      localStorage.removeItem(COMPARE_HOME_KEY);
+    }
+  } catch (e) {}
+}
+
+function loadCompareStateFromStorage() {
+  try {
+    const rawPois = localStorage.getItem(COMPARE_STORAGE_KEY);
+    if (rawPois) {
+      const arr = JSON.parse(rawPois);
+      if (Array.isArray(arr)) comparePoiIds = arr.filter(id => poiManifest.some(p => p.id === id)).slice(0, 5);
+    }
+  } catch (e) {}
+  if (comparePoiIds.length === 0 && poiManifest.length > 0) {
+    comparePoiIds = [currentPoi.id];
+    const second = poiManifest.find(p => p.id === 'state-capitol') || poiManifest.find(p => p.id !== currentPoi.id);
+    if (second) comparePoiIds.push(second.id);
+  }
+  comparePoiIds.forEach(id => { if (compareVisible[id] === undefined) compareVisible[id] = true; });
+
+  if (!compareHome) {
+    try {
+      const rawHome = localStorage.getItem(COMPARE_HOME_KEY);
+      if (rawHome) {
+        const h = JSON.parse(rawHome);
+        if (h && typeof h.lat === 'number' && typeof h.lon === 'number' && h.title) {
+          setCompareHome(h.title, h.lat, h.lon, false, false);
+        }
+      }
+    } catch (e) {}
+  }
+}
+
+function buildCompareHomePopup() {
+  if (!compareHome) return '';
+  if (comparePoiIds.length === 0) return `<b>🏠 ${escapeHtml(compareHome.title)}</b><br>Add 2–5 POIs to compare.`;
+  const rows = comparePoiIds.map((id, idx) => {
+    const meta = poiManifest.find(p => p.id === id) || { name: id };
+    const dataObj = poiCache[id];
+    const typT = evaluateTravelTimeInData(dataObj, compareHome.lat, compareHome.lon, 'typical');
+    const rushT = evaluateTravelTimeInData(dataObj, compareHome.lat, compareHome.lon, 'rush');
+    const typStr = typT ? `~${typT}m` : '&gt;60m';
+    const rushStr = rushT ? `~${rushT}m` : '&gt;60m';
+    const dStr = formatDeltaShort(compareHome.lat, compareHome.lon, typT, rushT, dataObj);
+    const color = compareColors[idx % compareColors.length];
+    return `<div style="margin-top:3px;"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${color};margin-right:4px;"></span><b>${escapeHtml(meta.name)}:</b> ${typStr} typ / ${rushStr} rush (${escapeHtml(dStr)})</div>`;
+  }).join('');
+  return `<b>🏠 ${escapeHtml(compareHome.title)}</b><div style="font-size:11.5px;margin-top:3px;">${rows}</div>`;
+}
+
+function setCompareHome(title, lat, lon, openPopup = true, save = true) {
+  if (compareHome && compareHome.marker && map.hasLayer(compareHome.marker)) {
+    map.removeLayer(compareHome.marker);
+  }
+  const marker = L.marker([lat, lon], { icon: makeHomeIcon(), zIndexOffset: 600 });
+  if (viewMode === 'compare') marker.addTo(map);
+  compareHome = { title, lat, lon, marker };
+  marker.bindPopup(buildCompareHomePopup());
+  if (openPopup && viewMode === 'compare') marker.openPopup();
+  if (save) saveCompareHome();
+  if (viewMode === 'compare') {
+    renderCompareControls();
+    renderCompareMap();
+    if (displayMode === 'routes') renderRoutes();
+  }
+}
+
+function clearCompareHome() {
+  if (compareHome && compareHome.marker && map.hasLayer(compareHome.marker)) {
+    map.removeLayer(compareHome.marker);
+  }
+  compareHome = null;
+  saveCompareHome();
+  renderCompareControls();
+  renderCompareMap();
+  if (displayMode === 'routes') renderRoutes();
+}
+
+function getCompareStyle(idx) {
+  const color = compareColors[idx % compareColors.length];
+  return {
+    color: color,
+    weight: 2.0,
+    opacity: currentOpacity === 0 ? 0 : Math.min(0.9, currentOpacity * 2.2),
+    fillColor: color,
+    fillOpacity: currentOpacity === 0 ? 0 : Math.min(0.65, currentOpacity * 1.1)
+  };
+}
+
+function renderVennGrid() {
+  const grid = document.getElementById('compare-venn-grid');
+  document.getElementById('compare-venn-val').textContent = `${compareVennBand} min`;
+  grid.innerHTML = '';
+  allMinutes.forEach(m => {
+    const btn = document.createElement('button');
+    btn.className = `venn-btn ${m === compareVennBand ? 'active' : ''}`;
+    btn.textContent = `${m}m`;
+    btn.addEventListener('click', () => {
+      compareVennBand = m;
+      renderVennGrid();
+      renderCompareMap();
+    });
+    grid.appendChild(btn);
+  });
+}
+
+function renderCompareControls() {
+  const chipsEl = document.getElementById('compare-chips');
+  const addBtn = document.getElementById('btn-compare-add');
+  const homeCard = document.getElementById('compare-home-card');
+  const vennBox = document.getElementById('compare-venn-box');
+  addBtn.disabled = comparePoiIds.length >= 5;
+  chipsEl.innerHTML = '';
+
+  if (compareHome) {
+    homeCard.style.display = 'block';
+    vennBox.style.display = 'none';
+    document.getElementById('compare-home-title').textContent = `🏠 ${compareHome.title}`;
+    compareHome.marker.setPopupContent(buildCompareHomePopup());
+
+    // Commute summary
+    let typVals = [], rushVals = [];
+    comparePoiIds.forEach(id => {
+      const dataObj = poiCache[id];
+      const t = evaluateTravelTimeInData(dataObj, compareHome.lat, compareHome.lon, 'typical');
+      const r = evaluateTravelTimeInData(dataObj, compareHome.lat, compareHome.lon, 'rush');
+      if (t) typVals.push(t);
+      if (r) rushVals.push(r);
+    });
+    const avgTyp = typVals.length ? Math.round(typVals.reduce((a, b) => a + b, 0) / typVals.length) : null;
+    const avgRush = rushVals.length ? Math.round(rushVals.reduce((a, b) => a + b, 0) / rushVals.length) : null;
+    const maxTyp = typVals.length ? Math.max(...typVals) : null;
+    const hasOver60Rush = comparePoiIds.some(id => !evaluateTravelTimeInData(poiCache[id], compareHome.lat, compareHome.lon, 'rush'));
+    document.getElementById('compare-summary').textContent =
+      comparePoiIds.length === 0
+        ? 'Add POIs above to compute summary'
+        : `Avg: ${avgTyp ? `~${avgTyp}m` : '>60m'} typ / ${avgRush ? `~${avgRush}m` : '>60m'} rush · Longest typ: ${maxTyp ? `~${maxTyp}m` : '>60m'}${hasOver60Rush ? ' (>60m rush)' : ''}`;
+  } else {
+    homeCard.style.display = 'none';
+    vennBox.style.display = displayMode === 'zones' ? 'block' : 'none';
+    renderVennGrid();
+  }
+
+  comparePoiIds.forEach((id, idx) => {
+    const meta = poiManifest.find(p => p.id === id) || { name: id, icon: '📍' };
+    const color = compareColors[idx % compareColors.length];
+    const isVis = compareVisible[id] !== false;
+    let scoreHtml = '';
+    if (compareHome && poiCache[id]) {
+      const typT = evaluateTravelTimeInData(poiCache[id], compareHome.lat, compareHome.lon, 'typical');
+      const rushT = evaluateTravelTimeInData(poiCache[id], compareHome.lat, compareHome.lon, 'rush');
+      const typStr = typT ? `~${typT}m` : '>60m';
+      const rushStr = rushT ? `~${rushT}m` : '>60m';
+      const dStr = formatDeltaShort(compareHome.lat, compareHome.lon, typT, rushT, poiCache[id]);
+      scoreHtml = `<div class="compare-chip-score">Typ: ${typStr} &middot; Rush: ${rushStr} &middot; ΔT: ${dStr}</div>`;
+    } else {
+      scoreHtml = `<div class="compare-chip-score">Showing ${compareVennBand} min zone (click chip to toggle)</div>`;
+    }
+
+    const chip = document.createElement('div');
+    chip.className = `compare-chip ${isVis ? '' : 'off'}`;
+    chip.innerHTML = `
+      <div class="compare-chip-left">
+        <span class="compare-chip-dot" style="background:${color}"></span>
+        <div class="compare-chip-info">
+          <div class="compare-chip-name">${escapeHtml(meta.icon ? meta.icon + ' ' : '')}${escapeHtml(meta.name)}</div>
+          ${scoreHtml}
+        </div>
+      </div>
+      <button class="compare-chip-remove" title="Remove destination">&times;</button>
+    `;
+    chip.addEventListener('click', (e) => {
+      if (e.target.closest('.compare-chip-remove')) return;
+      compareVisible[id] = !isVis;
+      renderCompareControls();
+      renderCompareMap();
+      if (displayMode === 'routes') renderRoutes();
+    });
+    chip.querySelector('.compare-chip-remove').addEventListener('click', (e) => {
+      e.stopPropagation();
+      comparePoiIds.splice(idx, 1);
+      saveComparePois();
+      renderCompareControls();
+      renderCompareMap();
+      if (displayMode === 'routes') renderRoutes();
+    });
+    chipsEl.appendChild(chip);
+  });
+}
+
+function renderCompareMarkers(routeMinutesByPoi = null) {
+  comparePoiMarkers.clearLayers();
+  if (viewMode !== 'compare') return;
+  const trafficKey = currentMode === 'rush' ? 'rush' : 'typical';
+
+  comparePoiIds.forEach((id, idx) => {
+    const meta = poiManifest.find(p => p.id === id);
+    if (!meta) return;
+    const color = compareColors[idx % compareColors.length];
+    const dataObj = poiCache[id];
+
+    let badgeText = meta.name.split(' ')[0];
+    if (compareHome) {
+      if (displayMode === 'routes' && routeMinutesByPoi && routeMinutesByPoi[id]) {
+        const r = routeMinutesByPoi[id];
+        badgeText = `${r.minutes}m · ${r.miles.toFixed(1)}mi`;
+      } else if (dataObj) {
+        const mins = evaluateTravelTimeInData(dataObj, compareHome.lat, compareHome.lon, trafficKey);
+        badgeText = mins ? `~${mins}m` : '>60m';
+      }
+    } else {
+      badgeText = `${compareVennBand}m`;
+    }
+
+    const shortLabel = meta.name.replace(' (RIC)', '').replace(' Campus', '').replace(' Station', '').split(' / ')[0];
+    const labelHtml = `<div class="poi-pill-badge" style="background:${color};opacity:${compareVisible[id] === false ? 0.45 : 1};">${escapeHtml(meta.icon || '📍')} ${escapeHtml(shortLabel)} &middot; ${escapeHtml(badgeText)}</div>`;
+    const mIcon = L.divIcon({
+      html: labelHtml,
+      className: '',
+      iconSize: null,
+      iconAnchor: [45, 13]
+    });
+    const marker = L.marker([meta.lat, meta.lon], { icon: mIcon, zIndexOffset: 500 })
+      .bindPopup(`<b>${escapeHtml(meta.name)}</b><br>${compareHome ? `Commute badge: <b>${escapeHtml(badgeText)}</b> (${trafficKey})` : `Venn overlay: ${compareVennBand} min`}`);
+    comparePoiMarkers.addLayer(marker);
+  });
+
+  if (!map.hasLayer(comparePoiMarkers)) comparePoiMarkers.addTo(map);
+}
+
+function renderCompareMap() {
+  compareLayerGroup.clearLayers();
+  if (viewMode !== 'compare') return;
+
+  renderCompareMarkers();
+
+  if (displayMode !== 'zones') {
+    if (map.hasLayer(compareLayerGroup)) map.removeLayer(compareLayerGroup);
+    return;
+  }
+
+  const trafficKey = currentMode === 'rush' ? 'rush' : 'typical';
+  comparePoiIds.forEach((id, idx) => {
+    if (compareVisible[id] === false) return;
+    const meta = poiManifest.find(p => p.id === id);
+    const dataObj = poiCache[id];
+    if (!dataObj || !dataObj[trafficKey]) return;
+
+    let targetBand = compareVennBand;
+    if (compareHome) {
+      targetBand = evaluateTravelTimeInData(dataObj, compareHome.lat, compareHome.lon, trafficKey);
+      if (!targetBand) return; // > 60 min: no polygon to snap to
+    }
+
+    const feat = dataObj[trafficKey].find(f => f.minutes === targetBand);
+    if (feat) {
+      const layer = L.geoJSON(feat.geometry, {
+        style: getCompareStyle(idx),
+        onEachFeature: (f, l) => {
+          l.bindPopup(`<b>${escapeHtml(meta ? meta.name : id)}</b><br>Within <b>${targetBand} mins</b> (${trafficKey === 'typical' ? 'Typical' : 'Rush Hour'})`);
+        }
+      });
+      layer.compareIdx = idx;
+      compareLayerGroup.addLayer(layer);
+    }
+  });
+
+  if (!map.hasLayer(compareLayerGroup)) compareLayerGroup.addTo(map);
+}
+
+async function addComparePoi(poiId) {
+  if (!poiId || comparePoiIds.includes(poiId) || comparePoiIds.length >= 5) return;
+  const statusEl = document.getElementById('poi-status');
+  const errEl = document.getElementById('poi-error');
+  errEl.style.display = 'none';
+  const meta = poiManifest.find(p => p.id === poiId);
+  statusEl.style.display = 'block';
+  statusEl.textContent = `Loading ${meta ? meta.name : poiId}...`;
+  try {
+    await ensurePoiLoaded(poiId);
+    comparePoiIds.push(poiId);
+    compareVisible[poiId] = true;
+    saveComparePois();
+    renderCompareControls();
+    renderCompareMap();
+    if (displayMode === 'routes') renderRoutes();
+  } catch (err) {
+    errEl.innerHTML = `Could not load <code>data/${escapeHtml(poiId)}.json</code>.`;
+    errEl.style.display = 'block';
+  } finally {
+    statusEl.style.display = 'none';
+  }
+}
+
+async function setViewMode(newView) {
+  if (newView === viewMode) return;
+  viewMode = newView;
+  document.querySelectorAll('#view-tabs .pill-btn').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-view') === newView);
+  });
+
+  const isCompare = newView === 'compare';
+  document.getElementById('mode-hint').textContent = isCompare
+    ? 'Pick 2–5 destinations, then drill down the Venn diagram or enter 1 address.'
+    : 'Compare multiple addresses against one destination.';
+  document.getElementById('single-poi-controls').style.display = isCompare ? 'none' : 'block';
+  document.getElementById('compare-poi-controls').style.display = isCompare ? 'block' : 'none';
+  document.getElementById('btn-delta-mode').style.display = isCompare ? 'none' : 'block';
+  document.getElementById('single-bands-section').style.display = (!isCompare && displayMode === 'zones') ? 'block' : 'none';
+  document.getElementById('addr-note').textContent = isCompare
+    ? 'Search 1 address or click the map to auto-snap each POI zone.'
+    : 'Pin multiple addresses or click the map to compare.';
+
+  if (isCompare) {
+    if (currentMode === 'delta') {
+      currentMode = 'typical';
+      document.querySelectorAll('#traffic-mode-row .pill-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-mode') === 'typical');
+      });
+    }
+    updateLayers();
+    if (poiMarker && map.hasLayer(poiMarker)) map.removeLayer(poiMarker);
+    savedPins.forEach(p => { if (map.hasLayer(p.marker)) map.removeLayer(p.marker); });
+    document.getElementById('saved-pins-section').style.display = 'none';
+
+    loadCompareStateFromStorage();
+    if (compareHome && compareHome.marker && !map.hasLayer(compareHome.marker)) {
+      compareHome.marker.addTo(map);
+    }
+
+    const statusEl = document.getElementById('poi-status');
+    statusEl.style.display = 'block';
+    statusEl.textContent = 'Loading comparison destinations...';
+    try {
+      await Promise.all(comparePoiIds.map(id => ensurePoiLoaded(id)));
+    } catch (e) {
+      document.getElementById('poi-error').innerHTML = 'Could not load one or more destination files.';
+      document.getElementById('poi-error').style.display = 'block';
+    } finally {
+      statusEl.style.display = 'none';
+    }
+    renderCompareControls();
+    renderCompareMap();
+    if (displayMode === 'routes') renderRoutes();
+  } else {
+    if (map.hasLayer(compareLayerGroup)) map.removeLayer(compareLayerGroup);
+    if (map.hasLayer(comparePoiMarkers)) map.removeLayer(comparePoiMarkers);
+    if (compareHome && compareHome.marker && map.hasLayer(compareHome.marker)) {
+      map.removeLayer(compareHome.marker);
+    }
+    updatePoiMarker(currentPoi);
+    savedPins.forEach(p => { if (!map.hasLayer(p.marker)) p.marker.addTo(map); });
+    updateLayers();
+    renderUI();
+    recalculateAllPins();
+    if (displayMode === 'routes') renderRoutes();
+  }
+}
+
+// Address Search
 async function geocodeAddress(query) {
   const q = query.trim();
   if (q.length < 3) return [];
@@ -869,7 +1526,84 @@ async function geocodeAddress(query) {
   }
 }
 
-// Load Manifest, Cache & Switch POI / Compare Mode
+// CSV Export
+function exportCsv() {
+  const escCsv = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const rows = [];
+  if (viewMode === 'single') {
+    rows.push(['Location', 'Destination', 'Typical (min)', 'Rush Hour (min)', 'Impact (Delta T)', 'Straight-Line Distance (mi)', 'Lat', 'Lon']);
+    savedPins.forEach(p => {
+      rows.push([
+        p.title,
+        currentPoi.name,
+        p.typicalT ? `~${p.typicalT}` : '>60',
+        p.rushT ? `~${p.rushT}` : '>60',
+        formatDeltaLabel(p.lat, p.lon, p.typicalT, p.rushT),
+        p.dist.toFixed(1),
+        p.lat.toFixed(5),
+        p.lon.toFixed(5)
+      ]);
+    });
+  } else {
+    rows.push(['Address', 'Destination', 'Typical (min)', 'Rush Hour (min)', 'Impact (Delta T)', 'Straight-Line Distance (mi)']);
+    if (compareHome) {
+      comparePoiIds.forEach(id => {
+        const meta = poiManifest.find(p => p.id === id) || { name: id, lat: 0, lon: 0 };
+        const dataObj = poiCache[id];
+        const t = evaluateTravelTimeInData(dataObj, compareHome.lat, compareHome.lon, 'typical');
+        const r = evaluateTravelTimeInData(dataObj, compareHome.lat, compareHome.lon, 'rush');
+        const dist = clientHaversine(compareHome.lat, compareHome.lon, meta.lat, meta.lon);
+        rows.push([
+          compareHome.title,
+          meta.name,
+          t ? `~${t}` : '>60',
+          r ? `~${r}` : '>60',
+          formatDeltaLabel(compareHome.lat, compareHome.lon, t, r, dataObj),
+          dist.toFixed(1)
+        ]);
+      });
+    }
+  }
+  const csv = rows.map(r => r.map(escCsv).join(',')).join('\r\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = viewMode === 'single' ? `richmond-drive-times-${currentPoi.id}.csv` : 'richmond-multi-poi-scorecard.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+// Share URL Encode / Decode
+function buildShareUrl() {
+  const state = {
+    v: viewMode,
+    d: displayMode,
+    p: currentPoi.id,
+    m: currentMode,
+    c: comparePoiIds,
+    vb: compareVennBand,
+    ch: compareHome ? { t: compareHome.title, a: +compareHome.lat.toFixed(5), o: +compareHome.lon.toFixed(5) } : null,
+    pins: savedPins.map(p => ({ t: p.title, a: +p.lat.toFixed(5), o: +p.lon.toFixed(5) }))
+  };
+  const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+  return `${window.location.origin}${window.location.pathname}#s=${b64}`;
+}
+
+function parseShareHash() {
+  try {
+    const hash = window.location.hash || '';
+    if (!hash.startsWith('#s=')) return null;
+    const b64 = hash.slice(3);
+    return JSON.parse(decodeURIComponent(escape(atob(b64))));
+  } catch (e) {
+    return null;
+  }
+}
+
+// Load Manifest & Init
 async function ensurePoiLoaded(poiId) {
   if (poiCache[poiId]) return poiCache[poiId];
   const res = await fetch(`data/${encodeURIComponent(poiId)}.json`);
@@ -895,6 +1629,7 @@ async function loadPoiData(poiId, panToPoi = true) {
       renderUI();
       recalculateAllPins();
       if (panToPoi) map.setView([currentPoi.lat, currentPoi.lon], DEFAULT_ZOOM);
+      if (displayMode === 'routes') renderRoutes();
     }
     return;
   }
@@ -909,6 +1644,7 @@ async function loadPoiData(poiId, panToPoi = true) {
       renderUI();
       recalculateAllPins();
       if (panToPoi) map.setView([currentPoi.lat, currentPoi.lon], DEFAULT_ZOOM);
+      if (displayMode === 'routes') renderRoutes();
     }
   } catch (err) {
     const fileTip = window.location.protocol === 'file:'
@@ -918,173 +1654,6 @@ async function loadPoiData(poiId, panToPoi = true) {
     errEl.style.display = 'block';
   } finally {
     statusEl.style.display = 'none';
-  }
-}
-
-function saveComparePois() {
-  try {
-    localStorage.setItem(COMPARE_STORAGE_KEY, JSON.stringify(comparePoiIds));
-  } catch (e) {}
-}
-
-function loadComparePois() {
-  try {
-    const raw = localStorage.getItem(COMPARE_STORAGE_KEY);
-    if (raw) {
-      const arr = JSON.parse(raw);
-      if (Array.isArray(arr)) {
-        comparePoiIds = arr.filter(id => poiManifest.some(p => p.id === id)).slice(0, 5);
-      }
-    }
-  } catch (e) {}
-  if (comparePoiIds.length === 0 && poiManifest.length > 0) {
-    comparePoiIds = [currentPoi.id];
-    const second = poiManifest.find(p => p.id === 'state-capitol') || poiManifest.find(p => p.id !== currentPoi.id);
-    if (second) comparePoiIds.push(second.id);
-  }
-}
-
-function getCompareStyle(idx) {
-  const color = compareColors[idx % compareColors.length];
-  return {
-    color: color,
-    weight: 2.0,
-    opacity: currentOpacity === 0 ? 0 : Math.min(0.9, currentOpacity * 2.2),
-    fillColor: color,
-    fillOpacity: currentOpacity === 0 ? 0 : Math.min(0.65, currentOpacity * 1.1)
-  };
-}
-
-function renderCompareControls() {
-  const chipsEl = document.getElementById('compare-chips');
-  const addBtn = document.getElementById('btn-compare-add');
-  addBtn.disabled = comparePoiIds.length >= 5;
-  chipsEl.innerHTML = '';
-
-  comparePoiIds.forEach((id, idx) => {
-    const meta = poiManifest.find(p => p.id === id) || { name: id, icon: '📍' };
-    const color = compareColors[idx % compareColors.length];
-    const chip = document.createElement('div');
-    chip.className = 'compare-chip';
-    chip.innerHTML = `
-      <div class="compare-chip-left">
-        <span class="compare-chip-dot" style="background:${color}"></span>
-        <span class="compare-chip-name">${escapeHtml(meta.icon ? meta.icon + ' ' : '')}${escapeHtml(meta.name)}</span>
-      </div>
-      <button class="compare-chip-remove" title="Remove destination">&times;</button>
-    `;
-    chip.querySelector('.compare-chip-remove').addEventListener('click', () => {
-      comparePoiIds.splice(idx, 1);
-      saveComparePois();
-      renderCompareControls();
-      renderCompareMap();
-      recalculateAllPins();
-    });
-    chipsEl.appendChild(chip);
-  });
-}
-
-function renderCompareMap() {
-  compareLayerGroup.clearLayers();
-  comparePoiMarkers.clearLayers();
-  if (viewMode !== 'compare') return;
-
-  comparePoiIds.forEach((id, idx) => {
-    const meta = poiManifest.find(p => p.id === id);
-    const dataObj = poiCache[id];
-    const color = compareColors[idx % compareColors.length];
-    if (meta) {
-      const mIcon = L.divIcon({
-        html: `<div style="width:26px;height:26px;background:${color};border:2.5px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(0,0,0,0.35);color:#fff;font-size:13px;">${escapeHtml(meta.icon || '📍')}</div>`,
-        className: '', iconSize: [26, 26], iconAnchor: [13, 13]
-      });
-      const marker = L.marker([meta.lat, meta.lon], { icon: mIcon, zIndexOffset: 500 })
-        .bindPopup(`<b>${escapeHtml(meta.name)}</b><br>Comparison POI #${idx + 1}`);
-      comparePoiMarkers.addLayer(marker);
-    }
-    if (dataObj && dataObj[compareTraffic]) {
-      const feat = dataObj[compareTraffic].find(f => f.minutes === compareThreshold);
-      if (feat) {
-        const layer = L.geoJSON(feat.geometry, {
-          style: getCompareStyle(idx),
-          onEachFeature: (f, l) => {
-            l.bindPopup(`<b>${escapeHtml(meta ? meta.name : id)}</b><br>Within ${compareThreshold} mins (${compareTraffic === 'typical' ? 'Typical' : 'Rush Hour'})`);
-          }
-        });
-        layer.compareIdx = idx;
-        compareLayerGroup.addLayer(layer);
-      }
-    }
-  });
-
-  if (!map.hasLayer(compareLayerGroup)) compareLayerGroup.addTo(map);
-  if (!map.hasLayer(comparePoiMarkers)) comparePoiMarkers.addTo(map);
-}
-
-async function addComparePoi(poiId) {
-  if (!poiId || comparePoiIds.includes(poiId) || comparePoiIds.length >= 5) return;
-  const statusEl = document.getElementById('poi-status');
-  const errEl = document.getElementById('poi-error');
-  errEl.style.display = 'none';
-  const meta = poiManifest.find(p => p.id === poiId);
-  statusEl.style.display = 'block';
-  statusEl.textContent = `Loading ${meta ? meta.name : poiId}...`;
-  try {
-    await ensurePoiLoaded(poiId);
-    comparePoiIds.push(poiId);
-    saveComparePois();
-    renderCompareControls();
-    renderCompareMap();
-    recalculateAllPins();
-  } catch (err) {
-    errEl.innerHTML = `Could not load <code>data/${escapeHtml(poiId)}.json</code>.`;
-    errEl.style.display = 'block';
-  } finally {
-    statusEl.style.display = 'none';
-  }
-}
-
-async function setViewMode(newView) {
-  if (newView === viewMode) return;
-  viewMode = newView;
-  document.querySelectorAll('#view-tabs .pill-btn').forEach(b => {
-    b.classList.toggle('active', b.getAttribute('data-view') === newView);
-  });
-
-  const isCompare = newView === 'compare';
-  document.getElementById('single-poi-controls').style.display = isCompare ? 'none' : 'block';
-  document.getElementById('compare-poi-controls').style.display = isCompare ? 'block' : 'none';
-  document.getElementById('single-mode-section').style.display = isCompare ? 'none' : 'block';
-  document.getElementById('single-bands-section').style.display = isCompare ? 'none' : 'block';
-
-  if (isCompare) {
-    ['typical', 'rush', 'delta'].forEach(m => {
-      layerGroups[m].eachLayer(l => { if (map.hasLayer(l)) map.removeLayer(l); });
-    });
-    if (poiMarker && map.hasLayer(poiMarker)) map.removeLayer(poiMarker);
-
-    if (comparePoiIds.length === 0) loadComparePois();
-    const statusEl = document.getElementById('poi-status');
-    statusEl.style.display = 'block';
-    statusEl.textContent = 'Loading comparison destinations...';
-    try {
-      await Promise.all(comparePoiIds.map(id => ensurePoiLoaded(id)));
-    } catch (e) {
-      document.getElementById('poi-error').innerHTML = 'Could not load one or more destination files.';
-      document.getElementById('poi-error').style.display = 'block';
-    } finally {
-      statusEl.style.display = 'none';
-    }
-    renderCompareControls();
-    renderCompareMap();
-    recalculateAllPins();
-  } else {
-    if (map.hasLayer(compareLayerGroup)) map.removeLayer(compareLayerGroup);
-    if (map.hasLayer(comparePoiMarkers)) map.removeLayer(comparePoiMarkers);
-    updatePoiMarker(currentPoi);
-    updateLayers();
-    renderUI();
-    recalculateAllPins();
   }
 }
 
@@ -1121,11 +1690,37 @@ async function initApp() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     poiManifest = await res.json();
     populatePoiDropdown();
-    const defaultPoi = poiManifest.find(p => p.id === 'ric') || poiManifest[0];
-    if (defaultPoi) {
-      await loadPoiData(defaultPoi.id, true);
+
+    const shared = parseShareHash();
+    const startPoiId = (shared && shared.p && poiManifest.some(p => p.id === shared.p))
+      ? shared.p
+      : ((poiManifest.find(p => p.id === 'ric') || poiManifest[0]).id);
+
+    document.getElementById('poi-select').value = startPoiId;
+    await loadPoiData(startPoiId, true);
+
+    if (shared) {
+      if (Array.isArray(shared.pins)) {
+        shared.pins.forEach(p => {
+          if (p && typeof p.a === 'number' && typeof p.o === 'number' && p.t) {
+            addPin(p.t, p.a, p.o, false, false);
+          }
+        });
+      }
+      if (Array.isArray(shared.c)) {
+        comparePoiIds = shared.c.filter(id => poiManifest.some(p => p.id === id)).slice(0, 5);
+        comparePoiIds.forEach(id => { compareVisible[id] = true; });
+      }
+      if (shared.vb && allMinutes.includes(shared.vb)) compareVennBand = shared.vb;
+      if (shared.ch && typeof shared.ch.a === 'number' && typeof shared.ch.o === 'number') {
+        setCompareHome(shared.ch.t || 'Shared Address', shared.ch.a, shared.ch.o, false, false);
+      }
+      if (shared.m && ['typical', 'rush', 'delta'].includes(shared.m)) setMode(shared.m);
+      if (shared.v === 'compare') await setViewMode('compare');
+      if (shared.d === 'routes') setDisplayMode('routes');
+    } else {
+      loadSavedPins();
     }
-    loadSavedPins();
   } catch (err) {
     const fileTip = window.location.protocol === 'file:'
       ? 'Browsers block <code>fetch()</code> when opening <code>index.html</code> directly via <code>file://</code>. Upload <code>index.html</code> and the <code>data/</code> folder to GitHub Pages (or run a local web server) to use all 32 destinations.'
@@ -1135,37 +1730,81 @@ async function initApp() {
   }
 }
 
+// Welcome Modal Handlers
+const welcomeModal = document.getElementById('welcome-modal');
+function openWelcomeModal() {
+  try {
+    document.getElementById('welcome-dont-show').checked = localStorage.getItem(WELCOME_KEY) === '1';
+  } catch (e) {}
+  welcomeModal.classList.add('visible');
+}
+function closeWelcomeModal() {
+  try {
+    if (document.getElementById('welcome-dont-show').checked) {
+      localStorage.setItem(WELCOME_KEY, '1');
+    } else {
+      localStorage.removeItem(WELCOME_KEY);
+    }
+  } catch (e) {}
+  welcomeModal.classList.remove('visible');
+}
+document.getElementById('btn-welcome-close').addEventListener('click', closeWelcomeModal);
+document.getElementById('btn-info').addEventListener('click', openWelcomeModal);
+welcomeModal.addEventListener('click', (e) => {
+  if (e.target === welcomeModal) closeWelcomeModal();
+});
+try {
+  if (localStorage.getItem(WELCOME_KEY) !== '1') welcomeModal.classList.add('visible');
+} catch (e) {
+  welcomeModal.classList.add('visible');
+}
+
+// Event Listeners
 document.querySelectorAll('#view-tabs .pill-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    setViewMode(btn.getAttribute('data-view'));
-  });
+  btn.addEventListener('click', () => setViewMode(btn.getAttribute('data-view')));
+});
+document.querySelectorAll('#display-toggle-row .pill-btn').forEach(btn => {
+  btn.addEventListener('click', () => setDisplayMode(btn.getAttribute('data-display')));
+});
+document.querySelectorAll('#traffic-mode-row .pill-btn').forEach(btn => {
+  btn.addEventListener('click', () => setMode(btn.getAttribute('data-mode')));
 });
 
 document.getElementById('btn-compare-add').addEventListener('click', () => {
-  const id = document.getElementById('compare-add-select').value;
-  addComparePoi(id);
+  addComparePoi(document.getElementById('compare-add-select').value);
+});
+document.getElementById('btn-compare-clear').addEventListener('click', clearCompareHome);
+document.getElementById('btn-compare-rename').addEventListener('click', () => {
+  if (!compareHome) return;
+  const next = prompt('Rename address:', compareHome.title);
+  if (next && next.trim()) {
+    compareHome.title = next.trim();
+    saveCompareHome();
+    renderCompareControls();
+    if (displayMode === 'routes') renderRoutes();
+  }
+});
+document.getElementById('btn-compare-csv').addEventListener('click', exportCsv);
+document.getElementById('export-csv').addEventListener('click', exportCsv);
+
+document.getElementById('btn-share').addEventListener('click', async () => {
+  const btn = document.getElementById('btn-share');
+  const url = buildShareUrl();
+  try { window.history.replaceState(null, '', url); } catch (e) {}
+  try {
+    await navigator.clipboard.writeText(url);
+    btn.textContent = 'Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = '🔗 Share'; btn.classList.remove('copied'); }, 2000);
+  } catch (e) {
+    prompt('Copy shareable link:', url);
+  }
 });
 
-document.querySelectorAll('#compare-traffic-row .pill-btn').forEach(btn => {
-  btn.addEventListener('click', (e) => {
-    document.querySelectorAll('#compare-traffic-row .pill-btn').forEach(b => b.classList.remove('active'));
-    e.target.classList.add('active');
-    compareTraffic = e.target.getAttribute('data-ctraffic');
-    renderCompareMap();
-  });
-});
-
-document.getElementById('compare-threshold-select').addEventListener('change', (e) => {
-  compareThreshold = parseInt(e.target.value, 10);
-  renderCompareMap();
-});
-
-document.getElementById('poi-select').addEventListener('change', (e) => {
-  loadPoiData(e.target.value, true);
-});
+document.getElementById('poi-select').addEventListener('change', (e) => loadPoiData(e.target.value, true));
 document.getElementById('clear-pins').addEventListener('click', clearAllPins);
 
-// Dynamic Click Query
+// Map Click
 map.on('click', function(e) {
   const lat = e.latlng.lat;
   const lon = e.latlng.lng;
@@ -1177,18 +1816,14 @@ map.on('click', function(e) {
     alert(`Click location is outside the analyzed range (${maxDist} miles from ${viewMode === 'compare' ? 'Richmond center' : currentPoi.name}).`);
     return;
   }
-  addPin(`Map Pin ${savedPins.length + 1}`, lat, lon, true, true);
+  if (viewMode === 'compare') {
+    setCompareHome('Selected Address', lat, lon, true, true);
+  } else {
+    addPin(`Map Pin ${savedPins.length + 1}`, lat, lon, true, true);
+  }
 });
 
-// Handle Controls Toggles & Styling UI
-document.querySelectorAll('#single-mode-section .toggle-row .pill-btn').forEach(btn => {
-  btn.addEventListener('click', (e) => {
-    document.querySelectorAll('#single-mode-section .toggle-row .pill-btn').forEach(b => b.classList.remove('active'));
-    e.target.classList.add('active');
-    setMode(e.target.getAttribute('data-mode'));
-  });
-});
-
+// Base Maps
 document.querySelectorAll('.basemap-row .pill-btn').forEach(btn => {
   btn.addEventListener('click', (e) => {
     document.querySelectorAll('.basemap-row .pill-btn').forEach(b => b.classList.remove('active'));
@@ -1209,19 +1844,14 @@ document.getElementById('toggle-all').addEventListener('click', () => {
   renderUI();
 });
 
-// Layer Opacity Slider
+// Opacity Slider
 function updateOpacity(val) {
   currentOpacity = val;
   ['typical', 'rush', 'delta'].forEach(mode => {
-    layerGroups[mode].eachLayer(layer => {
-      layer.setStyle(getPolygonStyle(layer.bandKey, mode));
-    });
+    layerGroups[mode].eachLayer(layer => layer.setStyle(getPolygonStyle(layer.bandKey, mode)));
   });
-  compareLayerGroup.eachLayer(layer => {
-    layer.setStyle(getCompareStyle(layer.compareIdx));
-  });
+  compareLayerGroup.eachLayer(layer => layer.setStyle(getCompareStyle(layer.compareIdx)));
 }
-
 const opacitySlider = document.getElementById('opacity-slider');
 const opacityVal = document.getElementById('opacity-val');
 opacitySlider.addEventListener('input', (e) => {
@@ -1230,7 +1860,7 @@ opacitySlider.addEventListener('input', (e) => {
   updateOpacity(pct / 100);
 });
 
-// Search functionality
+// Address Search
 const addrInput = document.getElementById('addr-input');
 const addrClear = document.getElementById('addr-clear');
 const addrResults = document.getElementById('addr-results');
@@ -1276,16 +1906,18 @@ addrResults.addEventListener('click', (e) => {
   if (isNaN(lat)) return;
 
   const shortTitle = name.split(',')[0].trim();
-  addPin(shortTitle, lat, lon, true, true);
-  map.setView([lat, lon], 12.5);
-  addrResults.style.display = 'none';
-
-  if (window.innerWidth <= 768) {
-    hideSidebar();
+  if (viewMode === 'compare') {
+    setCompareHome(shortTitle, lat, lon, true, true);
+    map.setView([lat, lon], 11);
+  } else {
+    addPin(shortTitle, lat, lon, true, true);
+    map.setView([lat, lon], 12);
   }
+  addrResults.style.display = 'none';
+  if (window.innerWidth <= 768) hideSidebar();
 });
 
-// Sidebar Layout controls
+// Sidebar Layout Controls
 const sidebar = document.getElementById('sidebar');
 const floatingControls = document.getElementById('floating-controls');
 const backdrop = document.getElementById('backdrop');
@@ -1299,15 +1931,12 @@ function hideSidebar() {
 function showSidebar() {
   sidebar.classList.remove('hidden');
   floatingControls.classList.remove('visible');
-  if (window.innerWidth <= 768) {
-    backdrop.classList.add('visible');
-  }
+  if (window.innerWidth <= 768) backdrop.classList.add('visible');
 }
 
 document.getElementById('btn-hide').addEventListener('click', hideSidebar);
 document.getElementById('btn-show').addEventListener('click', showSidebar);
 document.getElementById('backdrop').addEventListener('click', hideSidebar);
-
 document.getElementById('btn-quick-search').addEventListener('click', () => {
   showSidebar();
   addrInput.focus();
@@ -1322,23 +1951,16 @@ document.getElementById('reset-btn').addEventListener('click', () => {
   }
 });
 
-// Handle Window Resize Adaptations
 window.addEventListener('resize', () => {
   if (window.innerWidth > 768) {
     backdrop.classList.remove('visible');
-    if (sidebar.classList.contains('hidden')) {
-      floatingControls.classList.add('visible');
-    }
+    if (sidebar.classList.contains('hidden')) floatingControls.classList.add('visible');
   } else {
-    if (!sidebar.classList.contains('hidden')) {
-      backdrop.classList.add('visible');
-    }
+    if (!sidebar.classList.contains('hidden')) backdrop.classList.add('visible');
   }
 });
 
-if (window.innerWidth <= 768) {
-  hideSidebar();
-}
+if (window.innerWidth <= 768) hideSidebar();
 
 initApp();
 </script>
