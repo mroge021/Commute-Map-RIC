@@ -1,0 +1,258 @@
+[
+    {
+        "id":  "ric",
+        "name":  "Richmond International Airport (RIC)",
+        "icon":  "✈",
+        "lat":  37.5052,
+        "lon":  -77.3197,
+        "group":  "Transit"
+    },
+    {
+        "id":  "staples-mill",
+        "name":  "Staples Mill Amtrak Station",
+        "icon":  "🚆",
+        "lat":  37.6177,
+        "lon":  -77.4986,
+        "group":  "Transit"
+    },
+    {
+        "id":  "main-street-station",
+        "name":  "Main Street Station",
+        "icon":  "🚆",
+        "lat":  37.5345,
+        "lon":  -77.4293,
+        "group":  "Transit"
+    },
+    {
+        "id":  "state-capitol",
+        "name":  "Virginia State Capitol",
+        "icon":  "🏛",
+        "lat":  37.5388,
+        "lon":  -77.4336,
+        "group":  "Downtown \u0026 City of Richmond"
+    },
+    {
+        "id":  "vcu-monroe",
+        "name":  "VCU Monroe Park Campus",
+        "icon":  "🎓",
+        "lat":  37.5483,
+        "lon":  -77.4527,
+        "group":  "Downtown \u0026 City of Richmond"
+    },
+    {
+        "id":  "vcu-health",
+        "name":  "VCU Health / MCV Medical Center",
+        "icon":  "🏥",
+        "lat":  37.5407,
+        "lon":  -77.4302,
+        "group":  "Downtown \u0026 City of Richmond"
+    },
+    {
+        "id":  "scotts-addition",
+        "name":  "Scott\u0027s Addition",
+        "icon":  "📍",
+        "lat":  37.567,
+        "lon":  -77.472,
+        "group":  "Downtown \u0026 City of Richmond"
+    },
+    {
+        "id":  "carytown",
+        "name":  "Carytown",
+        "icon":  "📍",
+        "lat":  37.5546,
+        "lon":  -77.482,
+        "group":  "Downtown \u0026 City of Richmond"
+    },
+    {
+        "id":  "vmfa",
+        "name":  "Virginia Museum of Fine Arts (VMFA)",
+        "icon":  "🎨",
+        "lat":  37.5567,
+        "lon":  -77.4743,
+        "group":  "Downtown \u0026 City of Richmond"
+    },
+    {
+        "id":  "church-hill",
+        "name":  "Church Hill / Libby Hill",
+        "icon":  "📍",
+        "lat":  37.529,
+        "lon":  -77.4173,
+        "group":  "Downtown \u0026 City of Richmond"
+    },
+    {
+        "id":  "shockoe-rocketts",
+        "name":  "Shockoe Bottom / Rocketts Landing",
+        "icon":  "📍",
+        "lat":  37.525,
+        "lon":  -77.419,
+        "group":  "Downtown \u0026 City of Richmond"
+    },
+    {
+        "id":  "manchester",
+        "name":  "Manchester",
+        "icon":  "📍",
+        "lat":  37.5228,
+        "lon":  -77.4418,
+        "group":  "Downtown \u0026 City of Richmond"
+    },
+    {
+        "id":  "forest-hill",
+        "name":  "Forest Hill / Westover Hills",
+        "icon":  "📍",
+        "lat":  37.521,
+        "lon":  -77.485,
+        "group":  "Downtown \u0026 City of Richmond"
+    },
+    {
+        "id":  "short-pump",
+        "name":  "Short Pump Town Center",
+        "icon":  "🛍",
+        "lat":  37.6596,
+        "lon":  -77.6062,
+        "group":  "West \u0026 Northwest (Henrico / Goochland)"
+    },
+    {
+        "id":  "west-creek",
+        "name":  "Capital One West Creek Campus",
+        "icon":  "🏢",
+        "lat":  37.6485,
+        "lon":  -77.6745,
+        "group":  "West \u0026 Northwest (Henrico / Goochland)"
+    },
+    {
+        "id":  "innsbrook",
+        "name":  "Innsbrook Corporate Center",
+        "icon":  "🏢",
+        "lat":  37.6515,
+        "lon":  -77.5715,
+        "group":  "West \u0026 Northwest (Henrico / Goochland)"
+    },
+    {
+        "id":  "regency-tuckahoe",
+        "name":  "Regency / Tuckahoe",
+        "icon":  "📍",
+        "lat":  37.5994,
+        "lon":  -77.5656,
+        "group":  "West \u0026 Northwest (Henrico / Goochland)"
+    },
+    {
+        "id":  "university-of-richmond",
+        "name":  "University of Richmond",
+        "icon":  "🎓",
+        "lat":  37.574,
+        "lon":  -77.5396,
+        "group":  "West \u0026 Northwest (Henrico / Goochland)"
+    },
+    {
+        "id":  "goochland-courthouse",
+        "name":  "Goochland Courthouse",
+        "icon":  "🏛",
+        "lat":  37.6849,
+        "lon":  -77.885,
+        "group":  "West \u0026 Northwest (Henrico / Goochland)"
+    },
+    {
+        "id":  "ashland",
+        "name":  "Ashland / Randolph-Macon College",
+        "icon":  "📍",
+        "lat":  37.759,
+        "lon":  -77.4799,
+        "group":  "North \u0026 East (Hanover / East Henrico)"
+    },
+    {
+        "id":  "mechanicsville",
+        "name":  "Mechanicsville (Atlee / I-295)",
+        "icon":  "📍",
+        "lat":  37.6088,
+        "lon":  -77.3733,
+        "group":  "North \u0026 East (Hanover / East Henrico)"
+    },
+    {
+        "id":  "kings-dominion",
+        "name":  "Kings Dominion / Doswell",
+        "icon":  "🎢",
+        "lat":  37.8399,
+        "lon":  -77.4443,
+        "group":  "North \u0026 East (Hanover / East Henrico)"
+    },
+    {
+        "id":  "white-oak",
+        "name":  "White Oak Tech Park / Sandston",
+        "icon":  "🏭",
+        "lat":  37.515,
+        "lon":  -77.265,
+        "group":  "North \u0026 East (Hanover / East Henrico)"
+    },
+    {
+        "id":  "stony-point",
+        "name":  "Stony Point Fashion Park / Huguenot",
+        "icon":  "📍",
+        "lat":  37.5503,
+        "lon":  -77.5695,
+        "group":  "South \u0026 Tri-Cities"
+    },
+    {
+        "id":  "chesterfield-towne-center",
+        "name":  "Chesterfield Towne Center",
+        "icon":  "🛍",
+        "lat":  37.506,
+        "lon":  -77.6095,
+        "group":  "South \u0026 Tri-Cities"
+    },
+    {
+        "id":  "midlothian-westchester",
+        "name":  "Midlothian / Westchester Commons",
+        "icon":  "📍",
+        "lat":  37.503,
+        "lon":  -77.685,
+        "group":  "South \u0026 Tri-Cities"
+    },
+    {
+        "id":  "richmond-zoo",
+        "name":  "Metro Richmond Zoo (Moseley)",
+        "icon":  "🦁",
+        "lat":  37.3863,
+        "lon":  -77.7219,
+        "group":  "South \u0026 Tri-Cities"
+    },
+    {
+        "id":  "pocahontas-park",
+        "name":  "Pocahontas State Park",
+        "icon":  "🌲",
+        "lat":  37.3765,
+        "lon":  -77.5735,
+        "group":  "South \u0026 Tri-Cities"
+    },
+    {
+        "id":  "chesterfield-courthouse",
+        "name":  "Chesterfield Courthouse",
+        "icon":  "🏛",
+        "lat":  37.3771,
+        "lon":  -77.5047,
+        "group":  "South \u0026 Tri-Cities"
+    },
+    {
+        "id":  "bellwood",
+        "name":  "Bellwood (Route 1)",
+        "icon":  "📍",
+        "lat":  37.416,
+        "lon":  -77.431,
+        "group":  "South \u0026 Tri-Cities"
+    },
+    {
+        "id":  "rivers-bend",
+        "name":  "Rivers Bend / Bermuda Hundred",
+        "icon":  "🏭",
+        "lat":  37.347,
+        "lon":  -77.342,
+        "group":  "South \u0026 Tri-Cities"
+    },
+    {
+        "id":  "downtown-petersburg",
+        "name":  "Downtown Petersburg",
+        "icon":  "📍",
+        "lat":  37.2279,
+        "lon":  -77.4019,
+        "group":  "South \u0026 Tri-Cities"
+    }
+]
