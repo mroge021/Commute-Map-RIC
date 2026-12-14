@@ -249,16 +249,17 @@ const deltaLabels = {
   25: '+25+ min (Extreme)'
 };
 
-// Init Map (restricted to ~120-mile radius around Richmond)
+// Init Map (expanded western bounds so sidebar never blocks centering on western POIs)
 const defaultCenter = [37.5052, -77.3197];
-const mapBounds = L.latLngBounds([35.76, -79.51], [39.25, -75.13]);
+const DEFAULT_ZOOM = 9;
+const mapBounds = L.latLngBounds([35.40, -81.20], [39.60, -74.80]);
 const map = L.map('map', {
   zoomControl: false,
   maxZoom: 16,
-  minZoom: 8,
+  minZoom: 7.5,
   maxBounds: mapBounds,
   maxBoundsViscosity: 0.9
-}).setView(defaultCenter, 10.5);
+}).setView(defaultCenter, DEFAULT_ZOOM);
 L.control.zoom({ position: 'topright' }).addTo(map);
 
 // Setup Tile Layers
@@ -733,7 +734,7 @@ async function loadPoiData(poiId, panToPoi = true) {
     rebuildLayerGroups();
     renderUI();
     recalculateAllPins();
-    if (panToPoi) map.setView([currentPoi.lat, currentPoi.lon], 10.5);
+    if (panToPoi) map.setView([currentPoi.lat, currentPoi.lon], DEFAULT_ZOOM);
     return;
   }
 
@@ -748,7 +749,7 @@ async function loadPoiData(poiId, panToPoi = true) {
     rebuildLayerGroups();
     renderUI();
     recalculateAllPins();
-    if (panToPoi) map.setView([currentPoi.lat, currentPoi.lon], 10.5);
+    if (panToPoi) map.setView([currentPoi.lat, currentPoi.lon], DEFAULT_ZOOM);
   } catch (err) {
     const fileTip = window.location.protocol === 'file:'
       ? ' Browsers block local <code>fetch()</code> over <code>file://</code> — upload this folder to GitHub Pages or open via a local web server.'
@@ -951,7 +952,7 @@ document.getElementById('btn-quick-search').addEventListener('click', () => {
 });
 
 document.getElementById('reset-btn').addEventListener('click', () => {
-  map.setView([currentPoi.lat, currentPoi.lon], 10.5);
+  map.setView([currentPoi.lat, currentPoi.lon], DEFAULT_ZOOM);
 });
 
 // Handle Window Resize Adaptations
