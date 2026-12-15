@@ -156,6 +156,32 @@
   .compare-home-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
   .compare-home-title { font-size: 12px; font-weight: 700; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .compare-summary { font-size: 11px; color: #1e3a8a; margin-top: 3px; font-weight: 600; }
+  .poi-select-row { display: flex; gap: 5px; align-items: center; }
+  .poi-select-row .poi-select { flex: 1; min-width: 0; }
+  .btn-sm-act {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #0f172a; font-size: 11.5px; font-weight: 600;
+    padding: 7px 9px; border-radius: 9px; cursor: pointer; white-space: nowrap;
+  }
+  .btn-sm-act:hover { background: #f1f5f9; }
+  .btn-sm-act.danger { color: #dc2626; border-color: #fecaca; }
+  .btn-sm-act.danger:hover { background: #fef2f2; }
+  .custom-poi-panel {
+    margin-top: 8px; padding: 9px 10px; border-radius: 10px; background: #f8fafc;
+    border: 1.5px solid #cbd5e1; display: none;
+  }
+  .custom-poi-panel .search-input { padding: 7px 9px; font-size: 12px; margin-bottom: 6px; }
+  .custom-poi-coords { font-size: 11px; color: #334155; font-weight: 600; margin: 4px 0 6px; }
+  .custom-poi-btns { display: flex; gap: 6px; margin-top: 6px; }
+  .custom-poi-btns .btn-add { padding: 7px 10px; flex: 1; }
+  .food-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+  .food-chip {
+    display: flex; align-items: center; gap: 6px; padding: 5px 7px; border-radius: 7px;
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155; font-size: 11.5px;
+    font-weight: 600; cursor: pointer; user-select: none;
+  }
+  .food-chip.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+  .food-chip.wide { grid-column: 1 / -1; }
+  .food-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; border: 1px solid rgba(0,0,0,0.2); }
   .slider { width: 100%; accent-color: #0f172a; cursor: pointer; }
   #floating-controls {
     position: fixed; top: 12px; left: 12px; z-index: 999; display: none; gap: 8px; flex-wrap: wrap;
@@ -245,6 +271,7 @@
         <li><strong>1 POI &middot; Multi-Addr:</strong> Pick one destination (e.g., RIC Airport) and pin multiple candidate houses or map clicks to compare Typical, Rush Hour, and Rush Hour Impact (ΔT) side-by-side.</li>
         <li><strong>1 Addr &middot; Multi-POI:</strong> Pick 2–5 daily destinations. Before picking an address, drill down the 5–60 min <em>Venn diagram</em> to spot central neighborhoods. Enter 1 address and each destination auto-snaps to its matching commute zone.</li>
         <li><strong>Zones &harr; Routes:</strong> Toggle between drive-time zones and fastest turn-by-turn road routes in either mode.</li>
+        <li><strong>Custom POIs &amp; Food Overlay:</strong> Click <strong>+ Custom</strong> to generate &amp; save your own destination locally in your browser (Typical &amp; Rush Hour), or toggle <strong>Fresh Food Access</strong> to view supermarkets and food desert gaps.</li>
         <li><strong>Rename, Export &amp; Share:</strong> Click <strong>✎</strong> to label pins, <strong>CSV</strong> to export your shortlist, or <strong>🔗 Share</strong> to copy a link to your exact map view.</li>
       </ul>
     </div>
@@ -292,15 +319,20 @@
     <div class="mode-hint" id="mode-hint">Compare multiple addresses against one destination.</div>
 
     <div id="single-poi-controls">
-      <select id="poi-select" class="poi-select">
-        <option value="ric">Loading destinations...</option>
-      </select>
+      <div class="poi-select-row">
+        <select id="poi-select" class="poi-select">
+          <option value="ric">Loading destinations...</option>
+        </select>
+        <button id="btn-open-custom" class="btn-sm-act" title="Add custom destination">+ Custom</button>
+        <button id="btn-del-custom" class="btn-sm-act danger" title="Delete custom destination" style="display:none;">🗑</button>
+      </div>
     </div>
 
     <div id="compare-poi-controls" style="display:none;">
       <div class="compare-add-row">
         <select id="compare-add-select" class="poi-select"></select>
         <button id="btn-compare-add" class="btn-add">+ Add</button>
+        <button id="btn-open-custom-cmp" class="btn-sm-act" title="Add custom destination">★</button>
       </div>
       <div id="compare-chips" class="compare-chips"></div>
 
@@ -323,6 +355,21 @@
         </div>
         <div class="search-note" style="margin-top:0;">No address set—pick a band to find central overlap, or enter an address to auto-snap.</div>
         <div class="venn-grid" id="compare-venn-grid"></div>
+      </div>
+    </div>
+
+    <div id="custom-poi-panel" class="custom-poi-panel">
+      <div class="label" style="margin-bottom:5px;">
+        <span>New Custom Destination</span>
+        <span id="btn-custom-pick-map" class="label-link" style="text-transform:none;">Click map to pick</span>
+      </div>
+      <input type="text" id="custom-poi-name" class="search-input" placeholder="Name (e.g., My Office, Mom's House)" />
+      <input type="text" id="custom-poi-addr" class="search-input" placeholder="Search address for custom POI..." autocomplete="off" />
+      <div class="search-results" id="custom-poi-results" style="margin-bottom:6px;"></div>
+      <div id="custom-poi-coords" class="custom-poi-coords">No location chosen yet.</div>
+      <div class="custom-poi-btns">
+        <button id="btn-custom-generate" class="btn-add" disabled>Generate &amp; Save</button>
+        <button id="btn-custom-cancel" class="btn-sm-act">Cancel</button>
       </div>
     </div>
 
@@ -369,6 +416,20 @@
       <span id="toggle-all" class="label-link" style="text-transform:none;">Toggle All</span>
     </div>
     <div class="band-list" id="band-items-container"></div>
+  </div>
+
+  <div class="section">
+    <div class="label">
+      <span>Fresh Food Access</span>
+      <span id="food-clear" class="label-link" style="text-transform:none;">Clear</span>
+    </div>
+    <div class="food-grid" id="food-grid">
+      <div class="food-chip wide" data-food="stores"><span class="food-dot" style="background:#15803d;border-radius:50%;"></span><span>Fresh-Produce Stores (pins)</span></div>
+      <div class="food-chip" data-food="5"><span class="food-dot" style="background:#16a34a;"></span><span>&le; 5 min</span></div>
+      <div class="food-chip" data-food="10"><span class="food-dot" style="background:#84cc16;"></span><span>5–10 min</span></div>
+      <div class="food-chip" data-food="15"><span class="food-dot" style="background:#f59e0b;"></span><span>10–15 min</span></div>
+      <div class="food-chip" data-food="16"><span class="food-dot" style="background:#dc2626;"></span><span>&gt; 15m Desert</span></div>
+    </div>
   </div>
 
   <div class="section">
@@ -494,6 +555,25 @@ const routeCache = {};
 let routeLayerGroup = L.layerGroup();
 let routeRenderSeq = 0;
 
+// Custom POIs (IndexedDB)
+const CUSTOM_DB_NAME = 'richmond_custom_pois_db';
+const CUSTOM_STORE_NAME = 'pois';
+let pendingCustomPoi = null; // { lat, lon }
+let pickingCustomPoiOnMap = false;
+
+// Fresh Food Access Overlay
+let foodData = null;
+const foodPalette = { 5: '#16a34a', 10: '#84cc16', 15: '#f59e0b', 16: '#dc2626' };
+const foodLabels = {
+  5: '≤ 5 min to fresh produce',
+  10: '5–10 min to fresh produce',
+  15: '10–15 min to fresh produce',
+  16: '> 15 min — Food Desert'
+};
+const foodToggles = { stores: false, 5: false, 10: false, 15: false, 16: false };
+let foodStoreLayer = L.layerGroup();
+let foodBandLayers = {};
+
 function escapeHtml(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
@@ -589,7 +669,7 @@ function evaluateDeltaBucketInData(dataObj, lat, lon) {
 }
 
 function getDeltaBucketInData(dataObj, lat, lon, typicalT, rushT) {
-  if (!typicalT) return null;
+  if (!typicalT || !dataObj || !dataObj.delta || dataObj.delta.length === 0) return null;
   const polyBucket = evaluateDeltaBucketInData(dataObj, lat, lon);
   if (polyBucket !== null) return polyBucket;
   if (rushT) {
@@ -610,12 +690,14 @@ function formatTimeLabel(mins) {
 }
 
 function formatDeltaLabel(lat, lon, typicalT, rushT, dataObj = zoneData) {
+  if (dataObj && (!dataObj.delta || dataObj.delta.length === 0)) return 'N/A (custom POI)';
   const bucket = getDeltaBucketInData(dataObj, lat, lon, typicalT, rushT);
   if (bucket === null) return 'Outside 60-min typical range';
   return deltaLabels[bucket];
 }
 
 function formatDeltaShort(lat, lon, typicalT, rushT, dataObj = zoneData) {
+  if (dataObj && (!dataObj.delta || dataObj.delta.length === 0)) return 'N/A';
   const bucket = getDeltaBucketInData(dataObj, lat, lon, typicalT, rushT);
   if (bucket === null) return '>60m typ';
   return bucket >= 25 ? '+25+m' : `+${bucket}m`;
@@ -1481,6 +1563,7 @@ async function setViewMode(newView) {
     savedPins.forEach(p => { if (!map.hasLayer(p.marker)) p.marker.addTo(map); });
     updateLayers();
     renderUI();
+    updateCustomPoiButtons();
     recalculateAllPins();
     if (displayMode === 'routes') renderRoutes();
   }
@@ -1603,6 +1686,212 @@ function parseShareHash() {
   }
 }
 
+// Custom POIs (IndexedDB + Valhalla Live Isochrone Fetch)
+function openCustomPoiDb() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(CUSTOM_DB_NAME, 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(CUSTOM_STORE_NAME)) {
+        db.createObjectStore(CUSTOM_STORE_NAME, { keyPath: 'id' });
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function getAllCustomPoisFromDb() {
+  try {
+    const db = await openCustomPoiDb();
+    return await new Promise((resolve) => {
+      const tx = db.transaction(CUSTOM_STORE_NAME, 'readonly');
+      const req = tx.objectStore(CUSTOM_STORE_NAME).getAll();
+      req.onsuccess = () => resolve(req.result || []);
+      req.onerror = () => resolve([]);
+    });
+  } catch (e) {
+    return [];
+  }
+}
+
+async function saveCustomPoiToDb(record) {
+  const db = await openCustomPoiDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(CUSTOM_STORE_NAME, 'readwrite');
+    tx.objectStore(CUSTOM_STORE_NAME).put(record);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+async function deleteCustomPoiFromDb(id) {
+  const db = await openCustomPoiDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(CUSTOM_STORE_NAME, 'readwrite');
+    tx.objectStore(CUSTOM_STORE_NAME).delete(id);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+function ringAreaSqMiApprox(ring) {
+  const c = Math.cos(37.5 * Math.PI / 180);
+  let sum = 0;
+  for (let i = 0; i < ring.length - 1; i++) {
+    const x1 = ring[i][0] * 69.172 * c, y1 = ring[i][1] * 69.055;
+    const x2 = ring[i + 1][0] * 69.172 * c, y2 = ring[i + 1][1] * 69.055;
+    sum += (x1 * y2 - x2 * y1);
+  }
+  return Math.abs(sum) / 2;
+}
+
+function computeGeoJsonSqMi(geom) {
+  if (!geom || !geom.coordinates) return 0;
+  let area = 0;
+  if (geom.type === 'Polygon') {
+    area += ringAreaSqMiApprox(geom.coordinates[0] || []);
+    for (let i = 1; i < geom.coordinates.length; i++) area -= ringAreaSqMiApprox(geom.coordinates[i]);
+  } else if (geom.type === 'MultiPolygon') {
+    for (const poly of geom.coordinates) {
+      area += ringAreaSqMiApprox(poly[0] || []);
+      for (let i = 1; i < poly.length; i++) area -= ringAreaSqMiApprox(poly[i]);
+    }
+  }
+  return Math.round(Math.max(0, area) * 10) / 10;
+}
+
+async function fetchValhallaIsoBatch(lat, lon, minsArr, isRush) {
+  const payload = {
+    locations: [{ lat, lon }],
+    costing: 'auto',
+    contours: minsArr.map(m => ({ time: m })),
+    polygons: true,
+    reverse: true,
+    generalize: 150
+  };
+  if (isRush) {
+    payload.costing_options = { auto: { top_speed: 64, maneuver_penalty: 20, gate_penalty: 300 } };
+  }
+  const res = await fetch('https://valhalla1.openstreetmap.de/isochrone', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}
+
+async function fetchCustomPoiZones(lat, lon) {
+  const batches = [[5, 10, 15, 20], [25, 30, 35, 40], [45, 50, 55, 60]];
+  const typical = [];
+  const rush = [];
+  for (const b of batches) {
+    const rTyp = await fetchValhallaIsoBatch(lat, lon, b, false);
+    (rTyp.features || []).forEach(f => typical.push({
+      minutes: f.properties.contour,
+      sq_miles: computeGeoJsonSqMi(f.geometry),
+      geometry: f.geometry
+    }));
+    const rRush = await fetchValhallaIsoBatch(lat, lon, b, true);
+    (rRush.features || []).forEach(f => rush.push({
+      minutes: f.properties.contour,
+      sq_miles: computeGeoJsonSqMi(f.geometry),
+      geometry: f.geometry
+    }));
+  }
+  typical.sort((a, b) => a.minutes - b.minutes);
+  rush.sort((a, b) => a.minutes - b.minutes);
+  return { typical, rush, delta: [] };
+}
+
+function updateCustomPoiButtons() {
+  const delBtn = document.getElementById('btn-del-custom');
+  const deltaBtn = document.getElementById('btn-delta-mode');
+  const isCustom = !!(currentPoi && currentPoi.isCustom);
+  delBtn.style.display = isCustom ? 'inline-block' : 'none';
+  if (viewMode === 'single') {
+    deltaBtn.style.display = isCustom ? 'none' : 'block';
+    if (isCustom && currentMode === 'delta') {
+      setMode('typical');
+    }
+  }
+}
+
+// Fresh Food Access Overlay
+function getFoodBandStyle(band) {
+  const color = foodPalette[band] || '#dc2626';
+  const fillOp = currentOpacity === 0 ? 0 : Math.min(0.75, currentOpacity * 1.6);
+  const strokeOp = currentOpacity === 0 ? 0 : Math.min(0.75, currentOpacity * 1.4);
+  return { color, weight: 1.0, opacity: strokeOp, fillColor: color, fillOpacity: fillOp };
+}
+
+async function ensureFoodAccessLoaded() {
+  if (foodData) return;
+  const statusEl = document.getElementById('poi-status');
+  statusEl.style.display = 'block';
+  statusEl.textContent = 'Loading Fresh Food Access overlay...';
+  try {
+    const res = await fetch('data/food_access.json');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    foodData = await res.json();
+
+    foodStoreLayer.clearLayers();
+    (foodData.stores || []).forEach(s => {
+      const m = L.circleMarker([s.lat, s.lon], {
+        radius: 5,
+        color: '#ffffff',
+        weight: 1.5,
+        fillColor: s.category === 'greengrocer' ? '#059669' : '#15803d',
+        fillOpacity: 0.92
+      }).bindPopup(`<b>🛒 ${escapeHtml(s.name)}</b><br>Fresh-produce ${escapeHtml(s.category)}`);
+      foodStoreLayer.addLayer(m);
+    });
+
+    foodBandLayers = {};
+    (foodData.bands || []).forEach(b => {
+      foodBandLayers[b.band] = L.geoJSON(b.geometry, {
+        style: getFoodBandStyle(b.band),
+        onEachFeature: (f, l) => {
+          l.bindPopup(`<b>Fresh Food Access: ${escapeHtml(foodLabels[b.band])}</b><br>Area: ${b.sq_miles} sq mi across Central VA`);
+        }
+      });
+    });
+  } finally {
+    statusEl.style.display = 'none';
+  }
+}
+
+async function renderFoodLayers() {
+  const anyOn = Object.values(foodToggles).some(Boolean);
+  if (anyOn && !foodData) {
+    try {
+      await ensureFoodAccessLoaded();
+    } catch (err) {
+      document.getElementById('poi-error').textContent = 'Could not load data/food_access.json.';
+      document.getElementById('poi-error').style.display = 'block';
+      return;
+    }
+  }
+  if (!foodData) return;
+
+  if (foodToggles.stores) {
+    if (!map.hasLayer(foodStoreLayer)) foodStoreLayer.addTo(map);
+  } else {
+    if (map.hasLayer(foodStoreLayer)) map.removeLayer(foodStoreLayer);
+  }
+
+  [16, 15, 10, 5].forEach(b => {
+    const lyr = foodBandLayers[b];
+    if (!lyr) return;
+    if (foodToggles[b]) {
+      if (!map.hasLayer(lyr)) lyr.addTo(map);
+    } else {
+      if (map.hasLayer(lyr)) map.removeLayer(lyr);
+    }
+  });
+}
+
 // Load Manifest & Init
 async function ensurePoiLoaded(poiId) {
   if (poiCache[poiId]) return poiCache[poiId];
@@ -1620,6 +1909,7 @@ async function loadPoiData(poiId, panToPoi = true) {
 
   const meta = poiManifest.find(p => p.id === poiId) || currentPoi;
   currentPoi = meta;
+  updateCustomPoiButtons();
   if (viewMode === 'single') updatePoiMarker(currentPoi);
 
   if (poiCache[poiId]) {
@@ -1689,6 +1979,16 @@ async function initApp() {
     const res = await fetch('data/manifest.json');
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     poiManifest = await res.json();
+
+    // Load locally saved custom POIs from IndexedDB
+    const customList = await getAllCustomPoisFromDb();
+    customList.forEach(c => {
+      if (c && c.id && c.data) {
+        poiManifest.push({ id: c.id, name: c.name, group: '★ My Custom POIs', icon: '⭐', lat: c.lat, lon: c.lon, isCustom: true });
+        poiCache[c.id] = c.data;
+      }
+    });
+
     populatePoiDropdown();
 
     const shared = parseShareHash();
@@ -1804,10 +2104,165 @@ document.getElementById('btn-share').addEventListener('click', async () => {
 document.getElementById('poi-select').addEventListener('change', (e) => loadPoiData(e.target.value, true));
 document.getElementById('clear-pins').addEventListener('click', clearAllPins);
 
+// Custom POI Panel Handlers
+const customPanel = document.getElementById('custom-poi-panel');
+const customNameInput = document.getElementById('custom-poi-name');
+const customAddrInput = document.getElementById('custom-poi-addr');
+const customResults = document.getElementById('custom-poi-results');
+const customCoordsEl = document.getElementById('custom-poi-coords');
+const customGenBtn = document.getElementById('btn-custom-generate');
+let customSearchTimeout = null;
+
+function openCustomPanel() {
+  customPanel.style.display = 'block';
+  customNameInput.focus();
+}
+function closeCustomPanel() {
+  customPanel.style.display = 'none';
+  pickingCustomPoiOnMap = false;
+  document.getElementById('btn-custom-pick-map').textContent = 'Click map to pick';
+  customResults.style.display = 'none';
+}
+
+document.getElementById('btn-open-custom').addEventListener('click', openCustomPanel);
+document.getElementById('btn-open-custom-cmp').addEventListener('click', openCustomPanel);
+document.getElementById('btn-custom-cancel').addEventListener('click', closeCustomPanel);
+
+document.getElementById('btn-custom-pick-map').addEventListener('click', () => {
+  pickingCustomPoiOnMap = !pickingCustomPoiOnMap;
+  document.getElementById('btn-custom-pick-map').textContent = pickingCustomPoiOnMap
+    ? 'Click anywhere on map...'
+    : 'Click map to pick';
+});
+
+customAddrInput.addEventListener('input', () => {
+  const val = customAddrInput.value;
+  clearTimeout(customSearchTimeout);
+  if (!val) { customResults.style.display = 'none'; return; }
+  customSearchTimeout = setTimeout(async () => {
+    const matches = await geocodeAddress(val);
+    if (customAddrInput.value !== val) return;
+    if (matches.length === 0) {
+      customResults.innerHTML = '<div class="search-item">No results found nearby</div>';
+    } else {
+      customResults.innerHTML = matches.map(m => `
+        <div class="search-item" data-lat="${m.lat}" data-lon="${m.lon}" data-name="${escapeHtml(m.name)}">
+          <div>${escapeHtml(m.name)}</div>
+        </div>
+      `).join('');
+    }
+    customResults.style.display = 'block';
+  }, 450);
+});
+
+customResults.addEventListener('click', (e) => {
+  const item = e.target.closest('.search-item');
+  if (!item) return;
+  const lat = parseFloat(item.getAttribute('data-lat'));
+  const lon = parseFloat(item.getAttribute('data-lon'));
+  const name = item.getAttribute('data-name');
+  if (isNaN(lat)) return;
+  pendingCustomPoi = { lat, lon };
+  if (!customNameInput.value.trim()) customNameInput.value = name.split(',')[0].trim();
+  customCoordsEl.textContent = `Selected: ${lat.toFixed(4)}, ${lon.toFixed(4)}`;
+  customGenBtn.disabled = false;
+  customResults.style.display = 'none';
+});
+
+customGenBtn.addEventListener('click', async () => {
+  if (!pendingCustomPoi) return;
+  const name = customNameInput.value.trim() || 'Custom Destination';
+  const statusEl = document.getElementById('poi-status');
+  const errEl = document.getElementById('poi-error');
+  errEl.style.display = 'none';
+  customGenBtn.disabled = true;
+  statusEl.style.display = 'block';
+  statusEl.textContent = `Generating 5–60m zones for "${name}" (~5s)...`;
+  try {
+    const data = await fetchCustomPoiZones(pendingCustomPoi.lat, pendingCustomPoi.lon);
+    const id = `custom-${Date.now()}`;
+    const record = { id, name, lat: pendingCustomPoi.lat, lon: pendingCustomPoi.lon, data };
+    await saveCustomPoiToDb(record);
+
+    poiManifest.push({ id, name, group: '★ My Custom POIs', icon: '⭐', lat: record.lat, lon: record.lon, isCustom: true });
+    poiCache[id] = data;
+    populatePoiDropdown();
+
+    customNameInput.value = '';
+    customAddrInput.value = '';
+    pendingCustomPoi = null;
+    customCoordsEl.textContent = 'No location chosen yet.';
+    closeCustomPanel();
+
+    if (viewMode === 'compare') {
+      if (comparePoiIds.length < 5) {
+        comparePoiIds.push(id);
+        compareVisible[id] = true;
+        saveComparePois();
+        renderCompareControls();
+        renderCompareMap();
+        if (displayMode === 'routes') renderRoutes();
+      } else {
+        document.getElementById('compare-add-select').value = id;
+      }
+    } else {
+      document.getElementById('poi-select').value = id;
+      await loadPoiData(id, true);
+    }
+  } catch (err) {
+    errEl.textContent = 'Could not generate custom POI zones (Valhalla busy or offline). Try again in a moment.';
+    errEl.style.display = 'block';
+    customGenBtn.disabled = false;
+  } finally {
+    statusEl.style.display = 'none';
+  }
+});
+
+document.getElementById('btn-del-custom').addEventListener('click', async () => {
+  if (!currentPoi || !currentPoi.isCustom) return;
+  const idToRemove = currentPoi.id;
+  await deleteCustomPoiFromDb(idToRemove);
+  poiManifest = poiManifest.filter(p => p.id !== idToRemove);
+  delete poiCache[idToRemove];
+  comparePoiIds = comparePoiIds.filter(id => id !== idToRemove);
+  saveComparePois();
+  populatePoiDropdown();
+  const fallback = poiManifest.find(p => p.id === 'ric') || poiManifest[0];
+  if (fallback) {
+    document.getElementById('poi-select').value = fallback.id;
+    await loadPoiData(fallback.id, true);
+  }
+});
+
+// Fresh Food Access Overlay Listeners
+document.querySelectorAll('#food-grid .food-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    const key = chip.getAttribute('data-food');
+    foodToggles[key] = !foodToggles[key];
+    chip.classList.toggle('active', foodToggles[key]);
+    renderFoodLayers();
+  });
+});
+
+document.getElementById('food-clear').addEventListener('click', () => {
+  Object.keys(foodToggles).forEach(k => foodToggles[k] = false);
+  document.querySelectorAll('#food-grid .food-chip').forEach(c => c.classList.remove('active'));
+  renderFoodLayers();
+});
+
 // Map Click
 map.on('click', function(e) {
   const lat = e.latlng.lat;
   const lon = e.latlng.lng;
+  if (pickingCustomPoiOnMap) {
+    pendingCustomPoi = { lat, lon };
+    pickingCustomPoiOnMap = false;
+    document.getElementById('btn-custom-pick-map').textContent = 'Click map to pick';
+    if (!customNameInput.value.trim()) customNameInput.value = 'Custom Location';
+    customCoordsEl.textContent = `Selected: ${lat.toFixed(4)}, ${lon.toFixed(4)}`;
+    customGenBtn.disabled = false;
+    return;
+  }
   const refLat = viewMode === 'compare' ? defaultCenter[0] : currentPoi.lat;
   const refLon = viewMode === 'compare' ? defaultCenter[1] : currentPoi.lon;
   const maxDist = viewMode === 'compare' ? 85.0 : 75.0;
@@ -1851,6 +2306,9 @@ function updateOpacity(val) {
     layerGroups[mode].eachLayer(layer => layer.setStyle(getPolygonStyle(layer.bandKey, mode)));
   });
   compareLayerGroup.eachLayer(layer => layer.setStyle(getCompareStyle(layer.compareIdx)));
+  Object.keys(foodBandLayers).forEach(b => {
+    if (foodBandLayers[b]) foodBandLayers[b].setStyle(getFoodBandStyle(parseInt(b, 10)));
+  });
 }
 const opacitySlider = document.getElementById('opacity-slider');
 const opacityVal = document.getElementById('opacity-val');
